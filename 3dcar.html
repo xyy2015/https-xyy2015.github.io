@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>GESP 编程考级 3D 训练营 · Pro 4.0</title>
+<title>GESP 编程考级 3D 训练营 · Pro 5.0</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Microsoft YaHei',sans-serif;color:#fff;user-select:none;touch-action:none}
 #cv{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
-#hud{position:absolute;top:10px;left:10px;background:rgba(10,0,20,.7);padding:8px 14px;border-radius:10px;border-left:4px solid #ff6b9d;z-index:5;font-size:12px}
+#hud{position:absolute;top:10px;left:10px;background:rgba(10,0,20,0.72);padding:8px 14px;border-radius:10px;border-left:4px solid #ff6b9d;z-index:5;font-size:12px}
 #hud .s{margin:3px 0;display:flex;justify-content:space-between;gap:12px}
 #hud .s span{color:#ffdb58;font-weight:bold}
-#mm{position:absolute;top:10px;right:10px;width:150px;height:150px;border:2px solid #ff6b9d;border-radius:10px;background:rgba(10,0,20,.85);z-index:5}
+#mm{position:absolute;top:10px;right:10px;width:150px;height:150px;border:2px solid #ff6b9d;border-radius:10px;background:rgba(10,0,20,0.85);z-index:5}
 #menu{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0a0520,#2a0a4e,#7a2a6e,#ee6655);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:10;padding:20px;text-align:center;overflow-y:auto}
 #menu h1{font-size:32px;margin-bottom:8px;color:#ffdb58;text-shadow:0 0 40px #ff6b9d}
 #menu .sub{color:#5ce1e6;font-size:13px;margin-bottom:16px}
 #menu .btn{margin-top:8px;padding:10px 36px;background:linear-gradient(90deg,#ff6b9d,#ffdb58);color:#1a0a3a;font-size:16px;font-weight:bold;border:none;border-radius:10px;cursor:pointer;font-family:inherit}
 #menu .btn.sm{padding:6px 20px;font-size:12px;margin-top:5px;background:linear-gradient(90deg,#5ce1e6,#b19cd9)}
-#quiz{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(10,0,20,.94);display:none;justify-content:center;align-items:center;z-index:20;padding:20px}
+#quiz{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(10,0,20,0.94);display:none;justify-content:center;align-items:center;z-index:20;padding:20px;overflow-y:auto}
 #quiz.show{display:flex}
-#qc{background:#1a0a2e;padding:20px 28px;border-radius:14px;border:2px solid #ff6b9d;max-width:720px;width:100%;max-height:92vh;overflow-y:auto}
+#qc{background:#1a0a2e;padding:20px 28px;border-radius:14px;border:2px solid #ff6b9d;max-width:760px;width:100%;max-height:92vh;overflow-y:auto}
 #qc .t{color:#ffdb58;font-size:19px;margin-bottom:4px;font-weight:bold}
 #qc .meta{color:#5ce1e6;font-size:11px;margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap}
-#qc .meta span{background:rgba(92,225,230,.15);padding:2px 7px;border-radius:4px}
+#qc .meta span{background:rgba(92,225,230,0.15);padding:2px 7px;border-radius:4px}
 #qc .code{background:#08000f;padding:12px 16px;border-left:4px solid #5ce1e6;border-radius:8px;font-family:Consolas,monospace;font-size:13px;color:#5ce1e6;margin:10px 0;white-space:pre;line-height:1.5;overflow-x:auto}
 #qc .q{font-size:14px;margin:10px 0 8px}
 #qc .o{display:block;width:100%;padding:9px 14px;margin:5px 0;background:#2a1a4e;border:2px solid transparent;border-radius:8px;cursor:pointer;font-size:13px;color:#fff;text-align:left;font-family:inherit}
@@ -30,31 +30,33 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Mi
 #qc .o.ok{background:#1a5a1a;border-color:#5ce1e6;color:#aaffaa}
 #qc .o.no{background:#5a1a1a;border-color:#ff4444;color:#ffaaaa}
 #qc .fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:12px;line-height:1.6;display:none}
-#qc .fb.ok{background:rgba(92,225,230,.15);color:#aaffaa;border-left:4px solid #5ce1e6;display:block}
-#qc .fb.no{background:rgba(255,107,157,.15);color:#ffaaaa;border-left:4px solid #ff4444;display:block}
+#qc .fb.ok{background:rgba(92,225,230,0.15);color:#aaffaa;border-left:4px solid #5ce1e6;display:block}
+#qc .fb.no{background:rgba(255,107,157,0.15);color:#ffaaaa;border-left:4px solid #ff4444;display:block}
 #qc .rb{margin-top:10px;padding:7px 20px;background:linear-gradient(90deg,#ff6b9d,#ffdb58);color:#1a0a2e;border:none;border-radius:6px;font-size:12px;font-weight:bold;cursor:pointer;font-family:inherit}
-#go{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(10,0,20,.96);display:none;justify-content:center;align-items:center;flex-direction:column;z-index:15;padding:20px}
+#qc textarea{width:100%;height:180px;background:#0a0015;color:#5ce1e6;border:2px solid #5ce1e6;border-radius:8px;padding:10px;font-family:Consolas,monospace;font-size:13px;resize:vertical}
+#qc textarea:focus{outline:none;border-color:#ffdb58}
+#go{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(10,0,20,0.96);display:none;justify-content:center;align-items:center;flex-direction:column;z-index:15;padding:20px}
 #go.show{display:flex}
 #go h1{color:#ff6b9d;font-size:36px;margin-bottom:10px}
-#go .st{background:rgba(255,107,157,.1);padding:14px 28px;border-radius:12px;margin:8px 0;border:1px solid rgba(255,107,157,.4)}
+#go .st{background:rgba(255,107,157,0.1);padding:14px 28px;border-radius:12px;margin:8px 0;border:1px solid rgba(255,107,157,0.4)}
 #go .st p{font-size:13px;margin:4px 0;text-align:center}
 #go .st span{color:#ffdb58;font-weight:bold}
 #go .btn{margin-top:8px;padding:9px 28px;background:linear-gradient(90deg,#ff6b9d,#ffdb58);color:#1a0a2e;font-size:14px;font-weight:bold;border:none;border-radius:8px;cursor:pointer;font-family:inherit}
-#msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);font-size:26px;color:#ffdb58;pointer-events:none;opacity:0;transition:all .3s;font-weight:bold;z-index:30;white-space:nowrap;text-shadow:0 0 30px #ff6b9d}
+#msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.8);font-size:26px;color:#ffdb58;pointer-events:none;opacity:0;transition:all 0.3s;font-weight:bold;z-index:30;white-space:nowrap;text-shadow:0 0 30px #ff6b9d}
 #msg.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#prompt{position:absolute;bottom:35%;left:50%;transform:translateX(-50%);background:rgba(20,0,30,.9);padding:10px 24px;border-radius:10px;border:2px solid #ff6b9d;font-size:15px;color:#ffdb58;display:none;z-index:8}
+#prompt{position:absolute;bottom:35%;left:50%;transform:translateX(-50%);background:rgba(20,0,30,0.9);padding:10px 24px;border-radius:10px;border:2px solid #ff6b9d;font-size:15px;color:#ffdb58;display:none;z-index:8}
 #prompt.show{display:block}
-#hint{position:absolute;bottom:12px;left:12px;background:rgba(10,0,20,.75);padding:8px 12px;border-radius:10px;font-size:11px;color:#fff;line-height:1.5;z-index:5;border:1px solid rgba(255,107,157,.4)}
+#hint{position:absolute;bottom:12px;left:12px;background:rgba(10,0,20,0.75);padding:8px 12px;border-radius:10px;font-size:11px;color:#fff;line-height:1.5;z-index:5;border:1px solid rgba(255,107,157,0.4)}
 #hint b{color:#ffdb58}
 #err{position:absolute;top:0;left:0;width:100%;padding:12px;background:#c00;color:#fff;font-family:monospace;font-size:11px;display:none;z-index:999;white-space:pre-wrap}
-#spd{position:absolute;bottom:60px;right:20px;background:rgba(10,0,20,.8);padding:8px 14px;border-radius:10px;border:2px solid #5ce1e6;display:none;z-index:5;text-align:right}
+#spd{position:absolute;bottom:60px;right:20px;background:rgba(10,0,20,0.8);padding:8px 14px;border-radius:10px;border:2px solid #5ce1e6;display:none;z-index:5;text-align:right}
 #spd .v{font-size:20px;font-weight:bold;color:#5ce1e6}
 #spd .u{font-size:11px;color:#aaa}
-#panel{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(10,0,20,.96);display:none;justify-content:center;align-items:center;z-index:25;padding:20px}
+#panel{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(10,0,20,0.96);display:none;justify-content:center;align-items:center;z-index:25;padding:20px}
 #panel.show{display:flex}
 #panel-content{background:#1a0a2e;padding:22px 28px;border-radius:14px;border:2px solid #5ce1e6;max-width:800px;width:100%;max-height:92vh;overflow-y:auto}
 #panel-content h2{color:#5ce1e6;font-size:20px;margin-bottom:14px}
-#panel-content .sr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+#panel-content .sr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:13px}
 #panel-content .sr span{color:#ffdb58;font-weight:bold}
 #panel-content .bar{background:#333;height:14px;border-radius:7px;overflow:hidden;margin:3px 0}
 #panel-content .bar>div{background:linear-gradient(90deg,#ff6b9d,#5ce1e6);height:100%}
@@ -71,11 +73,18 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Mi
 #study .q-card .o.ok{background:#1a5a1a;border-color:#5ce1e6;color:#aaffaa}
 #study .q-card .o.no{background:#5a1a1a;border-color:#ff4444;color:#ffaaaa}
 #study .q-card .fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:12px;line-height:1.6;display:none}
-#study .q-card .fb.ok{background:rgba(92,225,230,.15);color:#aaffaa;border-left:4px solid #5ce1e6;display:block}
-#study .q-card .fb.no{background:rgba(255,107,157,.15);color:#ffaaaa;border-left:4px solid #ff4444;display:block}
+#study .q-card .fb.ok{background:rgba(92,225,230,0.15);color:#aaffaa;border-left:4px solid #5ce1e6;display:block}
+#study .q-card .fb.no{background:rgba(255,107,157,0.15);color:#ffaaaa;border-left:4px solid #ff4444;display:block}
 #study .q-card .actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 #study .q-card .btn{padding:10px 24px;background:linear-gradient(90deg,#ff6b9d,#ffdb58);color:#1a0a2e;border:none;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit}
 #study .q-card .btn.ghost{background:transparent;border:2px solid #5ce1e6;color:#5ce1e6}
+/* ⭐ 抓捕进度条 */
+#capture-bar{position:absolute;top:80px;left:50%;transform:translateX(-50%);background:rgba(30,0,10,0.92);padding:12px 24px;border-radius:12px;border:2px solid #ff4444;z-index:8;text-align:center;min-width:300px;box-shadow:0 0 30px rgba(255,0,0,0.6);animation:capturePulse 0.8s infinite}
+@keyframes capturePulse{0%,100%{box-shadow:0 0 30px rgba(255,0,0,0.6)}50%{box-shadow:0 0 50px rgba(255,0,0,0.95)}}
+#capture-bar .label{font-size:14px;color:#ff6b9d;font-weight:bold;margin-bottom:6px}
+#capture-bar .bar{background:#333;height:16px;border-radius:8px;overflow:hidden;margin-bottom:6px}
+#capture-bar .bar>div{background:linear-gradient(90deg,#ffaa00,#ff4444,#ff0000);height:100%;width:0%;transition:width 0.1s;border-radius:8px}
+#capture-bar .timer{font-size:22px;color:#ffdb58;font-weight:bold;text-shadow:0 0 10px #ff4444}
 </style>
 </head>
 <body>
@@ -91,11 +100,18 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Mi
 <div id="hint"><b>WASD</b> 走　<b>Shift</b> 跑　<b>E</b> 上车　<b>T</b> 答题</div>
 <div id="prompt">按 <b>E</b> 上车</div>
 
+<!-- ⭐ 抓捕进度条 -->
+<div id="capture-bar" style="display:none;">
+  <div class="label">🚔 警车抓捕中...</div>
+  <div class="bar"><div id="capture-fill"></div></div>
+  <div class="timer"><span id="capture-timer">20.0</span>s</div>
+</div>
+
 <div id="menu">
   <h1>GESP 编程考级<br>3D 实战训练营</h1>
-  <div class="sub">Pro 4.0 · 边缘车道+墙 · 街景升级</div>
+  <div class="sub">Pro 5.0 · 抓捕条 + 完整代码题</div>
   <p style="font-size:12px;color:#fff;margin:6px">🏎️ 道奇蝰蛇 279 km/h · 🚔 警车 300 km/h</p>
-  <p style="font-size:12px;color:#5ce1e6">📞 电话亭 · 📮 邮筒 · 🗑️ 垃圾桶 · 💈 招牌</p>
+  <p style="font-size:12px;color:#5ce1e6">🚨 20 秒抓捕 · 📝 写代码复活</p>
   <button class="btn" onclick="game.start()">🚗 开始驾驶</button>
   <button class="btn" onclick="game.enterStudy()">📖 刷题模式</button>
   <button class="btn sm" onclick="game.openPanel('stats')">📊 学习报告</button>
@@ -121,8 +137,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Mi
 
 <div id="msg"></div>
 <div id="err"></div>
-
 <script>
+// ═══════════════ 段 2 开始 ═══════════════
 (function() {
 'use strict';
 window.onerror = function(m, u, l) {
@@ -132,9 +148,7 @@ window.onerror = function(m, u, l) {
   return true;
 };
 
-// ============================================================
-//  常量
-// ============================================================
+// ───── 常量 ─────
 var GRID = 20, CELL = 40, WORLD = 800, ROAD_MOD = 3;
 var SP = { walk:1.4, run:5.0, viperCruise:77.5, viperNitro:97.2, copCruise:25, copChase:83.3 };
 var VIPER_L = 4.5, VIPER_W = 2.0, VIPER_H = 1.3;
@@ -144,223 +158,170 @@ var FOV = 60 * Math.PI / 180, NEAR = 0.3, FAR = 500;
 var SHADOW_SIZE = 1024, BLOOM_DOWN = 4;
 var QUIZ_PROB = 0.0004;
 
+// ───── 123 题题库 ─────
 var questions = [
-  // ═══════════════ 整数运算（6 题）═══════════════
+  // 整数运算
   { code:'int a = 5;\ncout << a + 3;', q:'输出是什么？', o:['8','53','5+3','编译错误'], a:0, e:'a=5，5+3=8。', level:1, topic:'整数运算', difficulty:1 },
   { code:'int a = 3, b = 4;\ncout << a * b;', q:'输出是什么？', o:['7','12','34','a*b'], a:1, e:'3×4=12。', level:1, topic:'整数运算', difficulty:1 },
   { code:'int a = 10;\na -= 3;\ncout << a;', q:'输出是什么？', o:['10','3','7','13'], a:2, e:'a-=3 等价 a=a-3=7。', level:1, topic:'整数运算', difficulty:1 },
   { code:'cout << 5 + 3 * 2;', q:'输出是什么？', o:['16','11','13','10'], a:1, e:'先乘后加：3*2=6，5+6=11。', level:1, topic:'整数运算', difficulty:2, isPro:true },
   { code:'int a = 15;\ncout << a / 4;', q:'输出是什么？', o:['3','3.75','4','15/4'], a:0, e:'int 相除取整：15/4=3。', level:2, topic:'整数运算', difficulty:2 },
   { code:'cout << 100 - 25 - 10;', q:'输出是什么？', o:['65','85','100','75'], a:0, e:'从左到右：100-25=75，75-10=65。', level:2, topic:'整数运算', difficulty:2, isPro:true },
-
-  // ═══════════════ 取模运算（5 题）═══════════════
+  // 取模
   { code:'int x = 7 % 3;\ncout << x;', q:'输出是什么？', o:['2','1','3','0'], a:1, e:'7÷3=2余1，7%3=1。', level:1, topic:'取模运算', difficulty:1 },
-  { code:'cout << 10 % 2;', q:'输出是什么？', o:['0','1','2','5'], a:0, e:'10÷2=5余0，10%2=0。', level:1, topic:'取模运算', difficulty:1 },
-  { code:'cout << 15 % 4;', q:'输出是什么？', o:['0','1','3','4'], a:2, e:'15÷4=3余3，15%4=3。', level:2, topic:'取模运算', difficulty:2, isPro:true },
-  { code:'cout << 100 % 7;', q:'输出是什么？', o:['2','3','14','0'], a:0, e:'100÷7=14余2，100%7=2。', level:2, topic:'取模运算', difficulty:2, isPro:true },
+  { code:'cout << 10 % 2;', q:'输出是什么？', o:['0','1','2','5'], a:0, e:'10÷2=5余0。', level:1, topic:'取模运算', difficulty:1 },
+  { code:'cout << 15 % 4;', q:'输出是什么？', o:['0','1','3','4'], a:2, e:'15÷4=3余3。', level:2, topic:'取模运算', difficulty:2, isPro:true },
+  { code:'cout << 100 % 7;', q:'输出是什么？', o:['2','3','14','0'], a:0, e:'100÷7=14余2。', level:2, topic:'取模运算', difficulty:2, isPro:true },
   { code:'int a = 8;\ncout << a % 3 + a / 3;', q:'输出是什么？', o:['4','5','6','3'], a:0, e:'8%3=2，8/3=2，2+2=4。', level:2, topic:'取模运算', difficulty:3, isPro:true },
-
-  // ═══════════════ for 循环（6 题）═══════════════
-  { code:'for (int i = 1; i <= 3; i++)\n  cout << i;', q:'输出是什么？', o:['123','0123','111','3'], a:0, e:'i 依次取 1,2,3。', level:1, topic:'for 循环', difficulty:1 },
-  { code:'for (int i = 0; i < 3; i++)\n  cout << i;', q:'输出是什么？', o:['123','012','0123','3'], a:1, e:'i 取 0,1,2。', level:1, topic:'for 循环', difficulty:1 },
-  { code:'for (int i = 0; i < 4; i++) {\n  if (i == 2) break;\n  cout << i;\n}', q:'输出是什么？', o:['01234','01','012','0123'], a:1, e:'break 跳出整个循环，只输出 01。', level:1, topic:'for 循环', difficulty:2 },
+  // for
+  { code:'for (int i = 1; i <= 3; i++)\n  cout << i;', q:'输出是什么？', o:['123','0123','111','3'], a:0, e:'i=1,2,3。', level:1, topic:'for 循环', difficulty:1 },
+  { code:'for (int i = 0; i < 3; i++)\n  cout << i;', q:'输出是什么？', o:['123','012','0123','3'], a:1, e:'i=0,1,2。', level:1, topic:'for 循环', difficulty:1 },
+  { code:'for (int i = 0; i < 4; i++) {\n  if (i == 2) break;\n  cout << i;\n}', q:'输出是什么？', o:['01234','01','012','0123'], a:1, e:'break 跳出循环，只输出 01。', level:1, topic:'for 循环', difficulty:2 },
   { code:'for (int i = 0; i < 4; i++) {\n  if (i == 2) continue;\n  cout << i;\n}', q:'输出是什么？', o:['01234','012','013','0123'], a:2, e:'continue 跳过 i=2，输出 013。', level:2, topic:'for 循环', difficulty:2 },
   { code:'int sum = 0;\nfor (int i = 1; i <= 10; i++)\n  sum += i;\ncout << sum;', q:'输出是什么？', o:['10','45','55','100'], a:2, e:'1+2+...+10=55。', level:2, topic:'for 循环', difficulty:2, isPro:true },
   { code:'for (int i = 0; i < 3; i++)\n  for (int j = 0; j < 3; j++)\n    cout << i + j << " ";', q:'输出是什么？', o:['012123234','012345678','012012012','111222333'], a:0, e:'两层循环输出 9 个数。', level:2, topic:'for 循环', difficulty:3, isPro:true },
-
-  // ═══════════════ 数组（5 题）═══════════════
-  { code:'int a[5] = {1, 2, 3};\ncout << a[2];', q:'输出是什么？', o:['2','3','0','越界'], a:1, e:'数组下标从 0 开始，a[2]=3。', level:1, topic:'数组', difficulty:2 },
-  { code:'int a[3] = {10, 20, 30};\ncout << a[0] + a[1];', q:'输出是什么？', o:['20','30','40','10'], a:1, e:'a[0]=10, a[1]=20，和为 30。', level:1, topic:'数组', difficulty:1 },
-  { code:'int a[4] = {1, 2, 3, 4};\ncout << a[3];', q:'输出是什么？', o:['1','2','3','4'], a:3, e:'a[3] 是第 4 个元素=4。', level:1, topic:'数组', difficulty:1 },
-  { code:'int a[5] = {1, 2, 3, 4, 5};\nint s = 0;\nfor (int i = 0; i < 5; i++)\n  s += a[i];\ncout << s;', q:'输出是什么？', o:['10','15','20','5'], a:1, e:'1+2+3+4+5=15。', level:2, topic:'数组', difficulty:2, isPro:true },
-  { code:'int a[5] = {1, 2, 3, 4, 5};\ncout << a[a[0]];', q:'输出是什么？', o:['1','2','3','4'], a:1, e:'a[0]=1，所以 a[a[0]]=a[1]=2。', level:2, topic:'数组', difficulty:3, isPro:true },
-
-  // ═══════════════ 字符串（5 题）═══════════════
+  // 数组
+  { code:'int a[5] = {1, 2, 3};\ncout << a[2];', q:'输出是什么？', o:['2','3','0','越界'], a:1, e:'下标从 0 开始，a[2]=3。', level:1, topic:'数组', difficulty:2 },
+  { code:'int a[3] = {10, 20, 30};\ncout << a[0] + a[1];', q:'输出是什么？', o:['20','30','40','10'], a:1, e:'10+20=30。', level:1, topic:'数组', difficulty:1 },
+  { code:'int a[4] = {1, 2, 3, 4};\ncout << a[3];', q:'输出是什么？', o:['1','2','3','4'], a:3, e:'a[3]=4。', level:1, topic:'数组', difficulty:1 },
+  { code:'int a[5] = {1,2,3,4,5};\nint s = 0;\nfor (int i = 0; i < 5; i++)\n  s += a[i];\ncout << s;', q:'输出是什么？', o:['10','15','20','5'], a:1, e:'1+2+3+4+5=15。', level:2, topic:'数组', difficulty:2, isPro:true },
+  { code:'int a[5] = {1,2,3,4,5};\ncout << a[a[0]];', q:'输出是什么？', o:['1','2','3','4'], a:1, e:'a[0]=1，a[1]=2。', level:2, topic:'数组', difficulty:3, isPro:true },
+  // 字符串
   { code:'string s = "hello";\ncout << s.length();', q:'输出是什么？', o:['4','5','6','hello'], a:1, e:'hello 有 5 个字符。', level:2, topic:'字符串', difficulty:1 },
-  { code:'string s = "abc";\ncout << s[1];', q:'输出是什么？', o:['a','b','c','abc'], a:1, e:'s[1] 是第二个字符 b。', level:2, topic:'字符串', difficulty:1 },
+  { code:'string s = "abc";\ncout << s[1];', q:'输出是什么？', o:['a','b','c','abc'], a:1, e:'s[1]="b"。', level:2, topic:'字符串', difficulty:1 },
   { code:'string s = "hi";\nstring t = s + "!";\ncout << t;', q:'输出是什么？', o:['hi','!','hi!','s!'], a:2, e:'字符串拼接。', level:2, topic:'字符串', difficulty:1 },
   { code:'string s = "hello";\ncout << s[0] + " " + s[4];', q:'输出是什么？', o:['h o','hello','h e','he l'], a:0, e:'s[0]="h", s[4]="o"。', level:2, topic:'字符串', difficulty:2, isPro:true },
-  { code:'string s = "abcdef";\nfor (int i = 0; i < 3; i++)\n  cout << s[i];', q:'输出是什么？', o:['abc','abcdef','cba','bcd'], a:0, e:'输出前 3 个字符 abc。', level:2, topic:'字符串', difficulty:2, isPro:true },
-
-  // ═══════════════ ASCII 码（5 题）═══════════════
-  { code:"cout << 'A' + 1;", q:'输出是什么？', o:['A','B','66','65'], a:2, e:"'A' 的 ASCII 是 65，65+1=66。", level:1, topic:'ASCII 码', difficulty:2 },
-  { code:"cout << (int)'a';", q:'输出是什么？', o:['a','97','A','65'], a:1, e:"'a' 的 ASCII 是 97。", level:2, topic:'ASCII 码', difficulty:2 },
-  { code:"cout << (char)('a' - 32);", q:'输出是什么？', o:['a','A','97','65'], a:1, e:"'a'=97，97-32=65，65 对应 'A'。", level:2, topic:'ASCII 码', difficulty:3, isPro:true },
-  { code:"cout << '0' + 1;", q:'输出是什么？', o:['1','49','50','0'], a:1, e:"'0'=48，48+1=49。", level:2, topic:'ASCII 码', difficulty:3, isPro:true },
+  { code:'string s = "abcdef";\nfor (int i = 0; i < 3; i++)\n  cout << s[i];', q:'输出是什么？', o:['abc','abcdef','cba','bcd'], a:0, e:'前 3 个字符 abc。', level:2, topic:'字符串', difficulty:2, isPro:true },
+  // ASCII
+  { code:"cout << 'A' + 1;", q:'输出是什么？', o:['A','B','66','65'], a:2, e:"'A'=65, 65+1=66。", level:1, topic:'ASCII 码', difficulty:2 },
+  { code:"cout << (int)'a';", q:'输出是什么？', o:['a','97','A','65'], a:1, e:"'a'=97。", level:2, topic:'ASCII 码', difficulty:2 },
+  { code:"cout << (char)('a' - 32);", q:'输出是什么？', o:['a','A','97','65'], a:1, e:"'a'=97, 97-32=65='A'。", level:2, topic:'ASCII 码', difficulty:3, isPro:true },
+  { code:"cout << '0' + 1;", q:'输出是什么？', o:['1','49','50','0'], a:1, e:"'0'=48, 48+1=49。", level:2, topic:'ASCII 码', difficulty:3, isPro:true },
   { code:"string s = \"abc\";\ncout << (int)s[0] + (int)s[1];", q:'输出是什么？', o:['97','195','abc','ab'], a:1, e:'97+98=195。', level:2, topic:'ASCII 码', difficulty:3, isPro:true },
-
-  // ═══════════════ 自增运算符（5 题）═══════════════
+  // 自增
   { code:'int a = 5;\na++;\ncout << a;', q:'输出是什么？', o:['5','6','4','0'], a:1, e:'a++ 后 a=6。', level:1, topic:'自增运算符', difficulty:1 },
   { code:'int a = 5;\na--;\ncout << a;', q:'输出是什么？', o:['4','5','6','0'], a:0, e:'a-- 后 a=4。', level:1, topic:'自增运算符', difficulty:1 },
-  { code:'int a = 5;\nint b = a++;\ncout << a << b;', q:'输出是什么？', o:['55','66','56','65'], a:3, e:'后置自增：b=5 再 a=6，输出 65。', level:2, topic:'自增运算符', difficulty:3 },
-  { code:'int a = 5;\nint b = ++a;\ncout << a << b;', q:'输出是什么？', o:['55','66','56','65'], a:1, e:'前置自增：a=6, b=6，输出 66。', level:2, topic:'自增运算符', difficulty:3 },
+  { code:'int a = 5;\nint b = a++;\ncout << a << b;', q:'输出是什么？', o:['55','66','56','65'], a:3, e:'后置：b=5,a=6。', level:2, topic:'自增运算符', difficulty:3 },
+  { code:'int a = 5;\nint b = ++a;\ncout << a << b;', q:'输出是什么？', o:['55','66','56','65'], a:1, e:'前置：a=6,b=6。', level:2, topic:'自增运算符', difficulty:3 },
   { code:'int a = 0;\nfor (int i = 0; i < 5; i++)\n  a += i;\ncout << a;', q:'输出是什么？', o:['10','15','5','0'], a:0, e:'0+1+2+3+4=10。', level:2, topic:'自增运算符', difficulty:2, isPro:true },
-
-  // ═══════════════ 逻辑运算（5 题）═══════════════
+  // 逻辑
   { code:'if (5 > 3 && 2 < 4)\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','1','0'], a:0, e:'两个条件都真。', level:1, topic:'逻辑运算', difficulty:2 },
-  { code:'if (5 > 3 || 2 > 4)\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','1','0'], a:0, e:'|| 只要一边真。', level:1, topic:'逻辑运算', difficulty:2 },
-  { code:'if (!(5 > 3))\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','1','0'], a:1, e:'5>3 为真，!真=假，输出 N。', level:2, topic:'逻辑运算', difficulty:2, isPro:true },
-  { code:'int a = 3;\nif (a > 0 && a < 5 && a != 4)\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','1','0'], a:0, e:'3>0、3<5、3!=4 都为真。', level:2, topic:'逻辑运算', difficulty:3, isPro:true },
-  { code:'if (1 || 0 && 0)\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','1','0'], a:0, e:'&& 优先于 ||，0&&0=假，1||假=真。', level:2, topic:'逻辑运算', difficulty:3, isPro:true },
-
-  // ═══════════════ do-while 语句（4 题）═══════════════
+  { code:'if (5 > 3 || 2 > 4)\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','1','0'], a:0, e:'|| 一边真即可。', level:1, topic:'逻辑运算', difficulty:2 },
+  { code:'if (!(5 > 3))\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','1','0'], a:1, e:'5>3 真，!真=假，N。', level:2, topic:'逻辑运算', difficulty:2, isPro:true },
+  { code:'int a = 3;\nif (a > 0 && a < 5 && a != 4)\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','1','0'], a:0, e:'三个都真。', level:2, topic:'逻辑运算', difficulty:3, isPro:true },
+  { code:'if (1 || 0 && 0)\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','1','0'], a:0, e:'&& 优先于 ||。', level:2, topic:'逻辑运算', difficulty:3, isPro:true },
+  // do-while
   { code:'int a = 0;\ndo { a++; } while (a < 3);\ncout << a;', q:'输出是什么？', o:['2','3','0','4'], a:1, e:'do-while 至少执行一次。', level:1, topic:'do-while 语句', difficulty:2 },
-  { code:'int a = 5;\ndo { a++; } while (a < 3);\ncout << a;', q:'输出是什么？', o:['5','6','3','0'], a:1, e:'do-while 先执行一次，a=6。', level:2, topic:'do-while 语句', difficulty:3, isPro:true },
+  { code:'int a = 5;\ndo { a++; } while (a < 3);\ncout << a;', q:'输出是什么？', o:['5','6','3','0'], a:1, e:'先执行，a=6。', level:2, topic:'do-while 语句', difficulty:3, isPro:true },
   { code:'int n = 10;\nint c = 0;\ndo { n /= 2; c++; } while (n > 0);\ncout << c;', q:'输出是什么？', o:['3','4','5','10'], a:1, e:'10→5→2→1→0，共 4 次。', level:2, topic:'do-while 语句', difficulty:3, isPro:true },
   { code:'int s = 0, i = 1;\ndo {\n  s += i;\n  i++;\n} while (i <= 5);\ncout << s;', q:'输出是什么？', o:['10','15','20','5'], a:1, e:'1+2+3+4+5=15。', level:2, topic:'do-while 语句', difficulty:2, isPro:true },
-
-  // ═══════════════ 三目运算符（4 题）═══════════════
-  { code:'int a = 5, b = 3;\ncout << (a > b ? a : b);', q:'输出是什么？', o:['5','3','yes','8'], a:0, e:'5>3 为真，返回 5。', level:2, topic:'三目运算符', difficulty:1 },
-  { code:'cout << (3 > 2 ? "A" : "B")\n     << (1 > 2 ? "C" : "D");', q:'输出是什么？', o:['AC','AD','BC','BD'], a:1, e:'3>2→A, 1>2→D，输出 AD。', level:2, topic:'三目运算符', difficulty:2, isPro:true },
-  { code:'int x = 10;\ncout << (x % 2 == 0 ? "偶" : "奇");', q:'输出是什么？', o:['偶','奇','0','1'], a:0, e:'10%2=0，偶数。', level:2, topic:'三目运算符', difficulty:2, isPro:true },
-  { code:'int a = 3;\nint b = 5;\nint c = a > b ? a : b;\ncout << c;', q:'输出是什么？', o:['3','5','0','8'], a:1, e:'3>5 为假，取 b=5。', level:2, topic:'三目运算符', difficulty:2, isPro:true },
-
-  // ═══════════════ 综合题（5 题）═══════════════
-  { code:'int a = 5;\nint b = 2;\ncout << a / b << a % b;', q:'输出是什么？', o:['21','22','25','32'], a:0, e:'5/2=2, 5%2=1，输出 21。', level:2, topic:'综合题', difficulty:2, isPro:true },
+  // 三目
+  { code:'int a = 5, b = 3;\ncout << (a > b ? a : b);', q:'输出是什么？', o:['5','3','yes','8'], a:0, e:'5>3 为真。', level:2, topic:'三目运算符', difficulty:1 },
+  { code:'cout << (3 > 2 ? "A" : "B")\n     << (1 > 2 ? "C" : "D");', q:'输出是什么？', o:['AC','AD','BC','BD'], a:1, e:'3>2→A，1>2→D。', level:2, topic:'三目运算符', difficulty:2, isPro:true },
+  { code:'int x = 10;\ncout << (x % 2 == 0 ? "偶" : "奇");', q:'输出是什么？', o:['偶','奇','0','1'], a:0, e:'10%2=0。', level:2, topic:'三目运算符', difficulty:2, isPro:true },
+  { code:'int a = 3;\nint b = 5;\nint c = a > b ? a : b;\ncout << c;', q:'输出是什么？', o:['3','5','0','8'], a:1, e:'3>5 假，取 b=5。', level:2, topic:'三目运算符', difficulty:2, isPro:true },
+  // 综合
+  { code:'int a = 5;\nint b = 2;\ncout << a / b << a % b;', q:'输出是什么？', o:['21','22','25','32'], a:0, e:'5/2=2，5%2=1。', level:2, topic:'综合题', difficulty:2, isPro:true },
   { code:'int n = 123;\nint s = 0;\nwhile (n > 0) {\n  s += n % 10;\n  n /= 10;\n}\ncout << s;', q:'输出是什么？', o:['3','6','123','0'], a:1, e:'1+2+3=6。', level:2, topic:'综合题', difficulty:3, isPro:true },
   { code:'int arr[3] = {2, 4, 6};\nint s = 0;\nfor (int i = 0; i < 3; i++)\n  s += arr[i];\ncout << s;', q:'输出是什么？', o:['6','10','12','24'], a:2, e:'2+4+6=12。', level:2, topic:'综合题', difficulty:2, isPro:true },
-  { code:'int i = 1, s = 0;\nwhile (i <= 4) {\n  if (i % 2 == 0) s += i;\n  i++;\n}\ncout << s;', q:'输出是什么？', o:['2','6','10','4'], a:1, e:'2+4=6（只加偶数）。', level:2, topic:'综合题', difficulty:3, isPro:true },
-  { code:'cout << "GESP";\ncout << 1 + 1;', q:'输出是什么？', o:['GESP11','GESP2','GESP 2','GESP1+1'], a:1, e:'字符串后直接输出整数 2。', level:1, topic:'综合题', difficulty:1, isPro:true },
-
-  // ═══════════════ if-else 分支（6 题）═══════════════
-  { code:'int a = 5;\nif (a > 3)\n  cout << "big";\nelse\n  cout << "small";', q:'输出是什么？', o:['big','small','1','0'], a:0, e:'5>3 为真，输出 big。', level:1, topic:'if-else 分支', difficulty:1 },
-  { code:'int a = 2;\nif (a > 3)\n  cout << "big";\nelse\n  cout << "small";', q:'输出是什么？', o:['big','small','1','0'], a:1, e:'2>3 为假，输出 small。', level:1, topic:'if-else 分支', difficulty:1 },
-  { code:'int a = 5;\nif (a > 3)\n  cout << "A";\nelse if (a > 1)\n  cout << "B";\nelse\n  cout << "C";', q:'输出是什么？', o:['A','B','C','ABC'], a:0, e:'5>3 为真，执行第一个分支，输出 A。', level:2, topic:'if-else 分支', difficulty:2 },
-  { code:'int a = 2;\nif (a > 3)\n  cout << "A";\nelse if (a > 1)\n  cout << "B";\nelse\n  cout << "C";', q:'输出是什么？', o:['A','B','C','BC'], a:1, e:'2>3 为假，2>1 为真，输出 B。', level:2, topic:'if-else 分支', difficulty:2 },
-  { code:'int a = 0;\nif (a)\n  cout << "true";\nelse\n  cout << "false";', q:'输出是什么？', o:['true','false','0','1'], a:1, e:'整数 0 视为假，输出 false。', level:2, topic:'if-else 分支', difficulty:2, isPro:true },
-  { code:'int a = 5;\nif (a = 0)\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','0','5'], a:1, e:'a=0 是赋值运算符（不是判等），赋完 a=0，条件为假，输出 N。', level:3, topic:'if-else 分支', difficulty:3, isPro:true },
-
-  // ═══════════════ while 循环（5 题）═══════════════
-  { code:'int i = 0;\nwhile (i < 3) {\n  cout << i;\n  i++;\n}', q:'输出是什么？', o:['012','123','0123','3'], a:0, e:'i 取 0,1,2，输出 012。', level:1, topic:'while 循环', difficulty:1 },
-  { code:'int i = 1;\nwhile (i <= 5) {\n  cout << i;\n  i += 2;\n}', q:'输出是什么？', o:['12345','135','1','1357'], a:1, e:'i 取 1,3,5，输出 135。', level:2, topic:'while 循环', difficulty:2 },
-  { code:'int n = 0;\nwhile (n < 10) {\n  n += 3;\n}\ncout << n;', q:'输出是什么？', o:['9','10','12','6'], a:2, e:'n: 0→3→6→9→12，跳出循环。', level:2, topic:'while 循环', difficulty:2, isPro:true },
+  { code:'int i = 1, s = 0;\nwhile (i <= 4) {\n  if (i % 2 == 0) s += i;\n  i++;\n}\ncout << s;', q:'输出是什么？', o:['2','6','10','4'], a:1, e:'2+4=6。', level:2, topic:'综合题', difficulty:3, isPro:true },
+  { code:'cout << "GESP";\ncout << 1 + 1;', q:'输出是什么？', o:['GESP11','GESP2','GESP 2','GESP1+1'], a:1, e:'字符串后输出 2。', level:1, topic:'综合题', difficulty:1, isPro:true },
+  // if-else
+  { code:'int a = 5;\nif (a > 3)\n  cout << "big";\nelse\n  cout << "small";', q:'输出是什么？', o:['big','small','1','0'], a:0, e:'5>3 真，big。', level:1, topic:'if-else 分支', difficulty:1 },
+  { code:'int a = 2;\nif (a > 3)\n  cout << "big";\nelse\n  cout << "small";', q:'输出是什么？', o:['big','small','1','0'], a:1, e:'2>3 假，small。', level:1, topic:'if-else 分支', difficulty:1 },
+  { code:'int a = 5;\nif (a > 3)\n  cout << "A";\nelse if (a > 1)\n  cout << "B";\nelse\n  cout << "C";', q:'输出是什么？', o:['A','B','C','ABC'], a:0, e:'5>3 真，A。', level:2, topic:'if-else 分支', difficulty:2 },
+  { code:'int a = 2;\nif (a > 3)\n  cout << "A";\nelse if (a > 1)\n  cout << "B";\nelse\n  cout << "C";', q:'输出是什么？', o:['A','B','C','BC'], a:1, e:'2>3 假，2>1 真，B。', level:2, topic:'if-else 分支', difficulty:2 },
+  { code:'int a = 0;\nif (a)\n  cout << "true";\nelse\n  cout << "false";', q:'输出是什么？', o:['true','false','0','1'], a:1, e:'0 为假，false。', level:2, topic:'if-else 分支', difficulty:2, isPro:true },
+  { code:'int a = 5;\nif (a = 0)\n  cout << "Y";\nelse\n  cout << "N";', q:'输出是什么？', o:['Y','N','0','5'], a:1, e:'a=0 是赋值，赋完 a=0，条件为假，N。', level:3, topic:'if-else 分支', difficulty:3, isPro:true },
+  // while
+  { code:'int i = 0;\nwhile (i < 3) {\n  cout << i;\n  i++;\n}', q:'输出是什么？', o:['012','123','0123','3'], a:0, e:'i=0,1,2。', level:1, topic:'while 循环', difficulty:1 },
+  { code:'int i = 1;\nwhile (i <= 5) {\n  cout << i;\n  i += 2;\n}', q:'输出是什么？', o:['12345','135','1','1357'], a:1, e:'i=1,3,5。', level:2, topic:'while 循环', difficulty:2 },
+  { code:'int n = 0;\nwhile (n < 10) {\n  n += 3;\n}\ncout << n;', q:'输出是什么？', o:['9','10','12','6'], a:2, e:'0→3→6→9→12。', level:2, topic:'while 循环', difficulty:2, isPro:true },
   { code:'int i = 0, s = 0;\nwhile (i < 5) {\n  s += i;\n  i++;\n}\ncout << s;', q:'输出是什么？', o:['10','15','5','0'], a:0, e:'0+1+2+3+4=10。', level:2, topic:'while 循环', difficulty:2, isPro:true },
   { code:'int n = 5;\nint c = 0;\nwhile (n > 0) {\n  n /= 2;\n  c++;\n}\ncout << c;', q:'输出是什么？', o:['2','3','4','5'], a:1, e:'5→2→1→0，共 3 次。', level:2, topic:'while 循环', difficulty:3, isPro:true },
-
-  // ═══════════════ switch-case（4 题）═══════════════
+  // switch
   { code:'int x = 2;\nswitch (x) {\n  case 1: cout << "A"; break;\n  case 2: cout << "B"; break;\n  case 3: cout << "C"; break;\n}', q:'输出是什么？', o:['A','B','C','ABC'], a:1, e:'x=2 匹配 case 2。', level:2, topic:'switch-case', difficulty:1, isPro:true },
-  { code:'int x = 2;\nswitch (x) {\n  case 1: cout << "A";\n  case 2: cout << "B";\n  case 3: cout << "C";\n}', q:'输出是什么？', o:['A','B','C','BC'], a:3, e:'没有 break，从 case 2 一直穿透到 case 3，输出 BC。', level:3, topic:'switch-case', difficulty:3, isPro:true },
-  { code:'string s = "hello";\nswitch (s[1]) {\n  case \'a\': cout << "A"; break;\n  case \'e\': cout << "E"; break;\n  default: cout << "X";\n}', q:'输出是什么？', o:['A','E','X','h'], a:1, e:"s[1]='e'，匹配 case 'e'，输出 E。", level:3, topic:'switch-case', difficulty:3, isPro:true },
-  { code:'int x = 5;\nswitch (x % 3) {\n  case 0: cout << "zero"; break;\n  case 1: cout << "one"; break;\n  case 2: cout << "two"; break;\n}', q:'输出是什么？', o:['zero','one','two','5'], a:2, e:'5%3=2，匹配 case 2。', level:2, topic:'switch-case', difficulty:2, isPro:true },
-
-  // ═══════════════ 函数（5 题）═══════════════
-  { code:'int add(int a, int b) {\n  return a + b;\n}\nint main() {\n  cout << add(3, 4);\n}', q:'输出是什么？', o:['7','34','3+4','错误'], a:0, e:'add(3,4)=3+4=7。', level:2, topic:'函数', difficulty:1 },
+  { code:'int x = 2;\nswitch (x) {\n  case 1: cout << "A";\n  case 2: cout << "B";\n  case 3: cout << "C";\n}', q:'输出是什么？', o:['A','B','C','BC'], a:3, e:'无 break，穿透输出 BC。', level:3, topic:'switch-case', difficulty:3, isPro:true },
+  { code:'string s = "hello";\nswitch (s[1]) {\n  case \'a\': cout << "A"; break;\n  case \'e\': cout << "E"; break;\n  default: cout << "X";\n}', q:'输出是什么？', o:['A','E','X','h'], a:1, e:"s[1]='e'。", level:3, topic:'switch-case', difficulty:3, isPro:true },
+  { code:'int x = 5;\nswitch (x % 3) {\n  case 0: cout << "zero"; break;\n  case 1: cout << "one"; break;\n  case 2: cout << "two"; break;\n}', q:'输出是什么？', o:['zero','one','two','5'], a:2, e:'5%3=2。', level:2, topic:'switch-case', difficulty:2, isPro:true },
+  // 函数
+  { code:'int add(int a, int b) {\n  return a + b;\n}\nint main() {\n  cout << add(3, 4);\n}', q:'输出是什么？', o:['7','34','3+4','错误'], a:0, e:'add(3,4)=7。', level:2, topic:'函数', difficulty:1 },
   { code:'int sq(int x) {\n  return x * x;\n}\ncout << sq(5);', q:'输出是什么？', o:['5','10','25','55'], a:2, e:'5*5=25。', level:2, topic:'函数', difficulty:1 },
-  { code:'void hello() {\n  cout << "Hi";\n}\nhello();', q:'输出是什么？', o:['Hi','hello','void','错误'], a:0, e:'调用 hello() 输出 Hi。void 表示不返回值。', level:1, topic:'函数', difficulty:1 },
-  { code:'int max(int a, int b) {\n  return a > b ? a : b;\n}\ncout << max(10, 20);', q:'输出是什么？', o:['10','20','30','1'], a:1, e:'10>20 为假，返回 20。', level:2, topic:'函数', difficulty:2, isPro:true },
-  { code:'int f(int n) {\n  if (n <= 1) return 1;\n  return n * f(n - 1);\n}\ncout << f(4);', q:'输出是什么？', o:['4','8','16','24'], a:3, e:'f(4)=4×3×2×1=24，即阶乘。', level:3, topic:'函数', difficulty:3, isPro:true },
-
-  // ═══════════════ 二维数组（4 题）═══════════════
-  { code:'int a[2][3] = {{1,2,3},{4,5,6}};\ncout << a[1][0];', q:'输出是什么？', o:['1','4','3','6'], a:1, e:'a[1][0] 是第二行第一列 = 4。', level:2, topic:'二维数组', difficulty:2, isPro:true },
+  { code:'void hello() {\n  cout << "Hi";\n}\nhello();', q:'输出是什么？', o:['Hi','hello','void','错误'], a:0, e:'调用 hello()。', level:1, topic:'函数', difficulty:1 },
+  { code:'int max(int a, int b) {\n  return a > b ? a : b;\n}\ncout << max(10, 20);', q:'输出是什么？', o:['10','20','30','1'], a:1, e:'10>20 假，返回 20。', level:2, topic:'函数', difficulty:2, isPro:true },
+  { code:'int f(int n) {\n  if (n <= 1) return 1;\n  return n * f(n - 1);\n}\ncout << f(4);', q:'输出是什么？', o:['4','8','16','24'], a:3, e:'4!=24。', level:3, topic:'函数', difficulty:3, isPro:true },
+  // 二维数组
+  { code:'int a[2][3] = {{1,2,3},{4,5,6}};\ncout << a[1][0];', q:'输出是什么？', o:['1','4','3','6'], a:1, e:'a[1][0]=4。', level:2, topic:'二维数组', difficulty:2, isPro:true },
   { code:'int a[2][2] = {{1,2},{3,4}};\nint s = 0;\nfor (int i=0;i<2;i++)\n  for (int j=0;j<2;j++)\n    s += a[i][j];\ncout << s;', q:'输出是什么？', o:['3','7','10','14'], a:2, e:'1+2+3+4=10。', level:2, topic:'二维数组', difficulty:2, isPro:true },
-  { code:'int a[3][3] = {0};\na[1][1] = 5;\ncout << a[1][1] + a[0][0];', q:'输出是什么？', o:['0','5','10','错误'], a:1, e:'a 全初始化为 0，a[0][0]=0，a[1][1]=5，和=5。', level:2, topic:'二维数组', difficulty:2, isPro:true },
-  { code:'int a[2][3] = {{1,2,3},{4,5,6}};\ncout << a[0][2] + a[1][1];', q:'输出是什么？', o:['3','6','8','9'], a:2, e:'a[0][2]=3, a[1][1]=5，和=8。', level:3, topic:'二维数组', difficulty:2, isPro:true },
-
-  // ═══════════════ 递归（4 题）═══════════════
-  { code:'int f(int n) {\n  if (n <= 1) return 1;\n  return f(n - 1) * n;\n}\ncout << f(5);', q:'输出是什么？', o:['5','24','120','1'], a:2, e:'5! = 120。', level:3, topic:'递归', difficulty:3, isPro:true },
+  { code:'int a[3][3] = {0};\na[1][1] = 5;\ncout << a[1][1] + a[0][0];', q:'输出是什么？', o:['0','5','10','错误'], a:1, e:'全初始化为 0，a[1][1]=5，和=5。', level:2, topic:'二维数组', difficulty:2, isPro:true },
+  { code:'int a[2][3] = {{1,2,3},{4,5,6}};\ncout << a[0][2] + a[1][1];', q:'输出是什么？', o:['3','6','8','9'], a:2, e:'3+5=8。', level:3, topic:'二维数组', difficulty:2, isPro:true },
+  // 递归
+  { code:'int f(int n) {\n  if (n <= 1) return 1;\n  return f(n - 1) * n;\n}\ncout << f(5);', q:'输出是什么？', o:['5','24','120','1'], a:2, e:'5!=120。', level:3, topic:'递归', difficulty:3, isPro:true },
   { code:'int f(int n) {\n  if (n == 0) return 0;\n  if (n == 1) return 1;\n  return f(n-1) + f(n-2);\n}\ncout << f(6);', q:'输出是什么？', o:['5','8','13','21'], a:1, e:'斐波那契：f(6)=8。', level:3, topic:'递归', difficulty:3, isPro:true },
   { code:'void f(int n) {\n  if (n == 0) return;\n  cout << n;\n  f(n - 1);\n}\nf(3);', q:'输出是什么？', o:['321','123','0123','3'], a:0, e:'倒序输出 321。', level:3, topic:'递归', difficulty:3, isPro:true },
   { code:'int sum(int n) {\n  if (n == 0) return 0;\n  return n + sum(n - 1);\n}\ncout << sum(4);', q:'输出是什么？', o:['4','8','10','15'], a:2, e:'4+3+2+1=10。', level:3, topic:'递归', difficulty:3, isPro:true },
-
-  // ═══════════════ 排序（3 题）═══════════════
-  { code:'int a[4] = {3, 1, 4, 2};\nfor (int i = 0; i < 4; i++)\n  for (int j = 0; j < 3 - i; j++)\n    if (a[j] > a[j+1]) {\n      int t = a[j];\n      a[j] = a[j+1];\n      a[j+1] = t;\n    }\ncout << a[0];', q:'输出是什么？', o:['3','1','2','4'], a:1, e:'冒泡排序后 a[0]=1（最小值）。', level:3, topic:'排序', difficulty:3, isPro:true },
-  { code:'int a[3] = {5, 2, 8};\ncout << a[0] << a[1] << a[2];', q:'输出是什么？', o:['528','258','852','8'], a:0, e:'直接输出数组元素 528。', level:2, topic:'排序', difficulty:1, isPro:true },
-  { code:'int a[3] = {3, 1, 2};\nswap(a[0], a[2]);\ncout << a[0] << a[1] << a[2];', q:'输出是什么？', o:['312','213','231','132'], a:1, e:'swap 交换 a[0] 和 a[2] → 数组变成 {2,1,3}，输出 213。', level:3, topic:'排序', difficulty:3, isPro:true },
-
-  // ═══════════════ 数学题（5 题）═══════════════
-  { code:'int a = 12, b = 18;\nwhile (b) {\n  int t = a % b;\n  a = b;\n  b = t;\n}\ncout << a;', q:'输出是什么？', o:['2','3','6','12'], a:2, e:'辗转相除法求 GCD(12,18)=6。', level:3, topic:'数学题', difficulty:3, isPro:true },
+  // 排序
+  { code:'int a[4] = {3, 1, 4, 2};\nfor (int i = 0; i < 4; i++)\n  for (int j = 0; j < 3 - i; j++)\n    if (a[j] > a[j+1]) {\n      int t = a[j];\n      a[j] = a[j+1];\n      a[j+1] = t;\n    }\ncout << a[0];', q:'输出是什么？', o:['3','1','2','4'], a:1, e:'冒泡排序后 a[0]=1。', level:3, topic:'排序', difficulty:3, isPro:true },
+  { code:'int a[3] = {5, 2, 8};\ncout << a[0] << a[1] << a[2];', q:'输出是什么？', o:['528','258','852','8'], a:0, e:'直接输出 528。', level:2, topic:'排序', difficulty:1, isPro:true },
+  { code:'int a[3] = {3, 1, 2};\nswap(a[0], a[2]);\ncout << a[0] << a[1] << a[2];', q:'输出是什么？', o:['312','213','231','132'], a:1, e:'交换后 {2,1,3}，输出 213。', level:3, topic:'排序', difficulty:3, isPro:true },
+  // 数学
+  { code:'int a = 12, b = 18;\nwhile (b) {\n  int t = a % b;\n  a = b;\n  b = t;\n}\ncout << a;', q:'输出是什么？', o:['2','3','6','12'], a:2, e:'GCD(12,18)=6。', level:3, topic:'数学题', difficulty:3, isPro:true },
   { code:'int a = 4, b = 6;\nint m = 1;\nfor (int i = 1; i <= a && i <= b; i++)\n  if (a % i == 0 && b % i == 0) m = i;\ncout << m;', q:'输出是什么？', o:['1','2','4','6'], a:1, e:'GCD(4,6)=2。', level:3, topic:'数学题', difficulty:3, isPro:true },
   { code:'int n = 7;\nbool p = true;\nfor (int i = 2; i < n; i++)\n  if (n % i == 0) p = false;\ncout << (p ? "yes" : "no");', q:'输出是什么？', o:['yes','no','1','0'], a:0, e:'7 是质数。', level:3, topic:'数学题', difficulty:3, isPro:true },
-  { code:'int n = 9;\nbool p = true;\nfor (int i = 2; i < n; i++)\n  if (n % i == 0) p = false;\ncout << (p ? "yes" : "no");', q:'输出是什么？', o:['yes','no','1','0'], a:1, e:'9=3×3，不是质数。', level:3, topic:'数学题', difficulty:3, isPro:true },
-  { code:'int cnt = 0;\nfor (int i = 2; i <= 10; i++) {\n  bool p = true;\n  for (int j = 2; j < i; j++)\n    if (i % j == 0) p = false;\n  if (p) cnt++;\n}\ncout << cnt;', q:'输出是什么？', o:['3','4','5','10'], a:1, e:'2~10 的质数：2, 3, 5, 7 → 共 4 个。', level:3, topic:'数学题', difficulty:3, isPro:true },
+  { code:'int n = 9;\nbool p = true;\nfor (int i = 2; i < n; i++)\n  if (n % i == 0) p = false;\ncout << (p ? "yes" : "no");', q:'输出是什么？', o:['yes','no','1','0'], a:1, e:'9=3×3 不是质数。', level:3, topic:'数学题', difficulty:3, isPro:true },
+  { code:'int cnt = 0;\nfor (int i = 2; i <= 10; i++) {\n  bool p = true;\n  for (int j = 2; j < i; j++)\n    if (i % j == 0) p = false;\n  if (p) cnt++;\n}\ncout << cnt;', q:'输出是什么？', o:['3','4','5','10'], a:1, e:'2~10 的质数：2,3,5,7 共 4 个。', level:3, topic:'数学题', difficulty:3, isPro:true },
+  // 进制
+  { code:'int n = 10;\nint b = 0, p = 1;\nwhile (n) {\n  b += (n % 2) * p;\n  n /= 2;\n  p *= 10;\n}\ncout << b;', q:'输出是什么？', o:['10','1010','1100','0101'], a:1, e:'10 转二进制=1010。', level:3, topic:'进制转换', difficulty:3, isPro:true },
+  { code:'cout << (0b1010);', q:'输出是什么？', o:['10','1010','8','2'], a:0, e:'0b 二进制，1010₂=10。', level:3, topic:'进制转换', difficulty:2, isPro:true },
+  { code:'cout << (0x1F);', q:'输出是什么？', o:['15','31','1F','16'], a:1, e:'0x 十六进制，1F=31。', level:3, topic:'进制转换', difficulty:2, isPro:true },
+  // 优先级
+  { code:'cout << 2 + 3 * 4;', q:'输出是什么？', o:['20','14','24','9'], a:1, e:'先乘后加：12+2=14。', level:1, topic:'运算符优先级', difficulty:1 },
+  { code:'cout << (2 + 3) * 4;', q:'输出是什么？', o:['20','14','24','9'], a:0, e:'先括号：5×4=20。', level:1, topic:'运算符优先级', difficulty:1 },
+  { code:'cout << 1 + 2 * 3;', q:'输出是什么？', o:['9','7','6','3'], a:1, e:'先乘：1+6=7。', level:2, topic:'运算符优先级', difficulty:1, isPro:true },
+  // 类型转换
+  { code:'cout << (int)3.7;', q:'输出是什么？', o:['3','4','3.7','错误'], a:0, e:'(int)3.7 截断=3。', level:2, topic:'类型转换', difficulty:2 },
+  { code:'cout << (double)5 / 2;', q:'输出是什么？', o:['2','2.5','3','5/2'], a:1, e:'5.0/2=2.5。', level:2, topic:'类型转换', difficulty:2, isPro:true },
+  { code:'cout << 5 / 2 + 5.0 / 2;', q:'输出是什么？', o:['2','4.5','5','2.5'], a:1, e:'5/2=2，5.0/2=2.5，和=4.5。', level:3, topic:'类型转换', difficulty:3, isPro:true },
+  // 字符串操作
+  { code:'string s = "abc";\nreverse(s.begin(), s.end());\ncout << s;', q:'输出是什么？', o:['abc','cba','acb','abcabc'], a:1, e:'反转 abc → cba。', level:3, topic:'字符串', difficulty:2, isPro:true },
+  { code:'string s = "hello";\nfor (int i = s.length()-1; i >= 0; i--)\n  cout << s[i];', q:'输出是什么？', o:['hello','olleh','h','5'], a:1, e:'倒序输出 olleh。', level:3, topic:'字符串', difficulty:3, isPro:true },
+  { code:'string s = "abc";\nchar t = s[0];\ns[0] = s[2];\ns[2] = t;\ncout << s;', q:'输出是什么？', o:['abc','cba','acb','aaa'], a:1, e:'交换首尾，abc → cba。', level:3, topic:'字符串', difficulty:3, isPro:true },
 
-  // ═══════════════ 进制转换（3 题）═══════════════
-  { code:'int n = 10;\nint b = 0, p = 1;\nwhile (n) {\n  b += (n % 2) * p;\n  n /= 2;\n  p *= 10;\n}\ncout << b;', q:'输出是什么？', o:['10','1010','1100','0101'], a:1, e:'10 转二进制 = 1010。', level:3, topic:'进制转换', difficulty:3, isPro:true },
-  { code:'cout << (0b1010);', q:'输出是什么？', o:['10','1010','8','2'], a:0, e:'0b 前缀是二进制，1010₂=10。', level:3, topic:'进制转换', difficulty:2, isPro:true },
-  { code:'cout << (0x1F);', q:'输出是什么？', o:['15','31','1F','16'], a:1, e:'0x 前缀是十六进制，1F=1×16+15=31。', level:3, topic:'进制转换', difficulty:2, isPro:true },
-
-  // ═══════════════ 运算符优先级（3 题）═══════════════
-  { code:'cout << 2 + 3 * 4;', q:'输出是什么？', o:['20','14','24','9'], a:1, e:'先乘后加：3×4=12，2+12=14。', level:1, topic:'运算符优先级', difficulty:1 },
-  { code:'cout << (2 + 3) * 4;', q:'输出是什么？', o:['20','14','24','9'], a:0, e:'先括号再乘：5×4=20。', level:1, topic:'运算符优先级', difficulty:1 },
-  { code:'cout << 1 + 2 * 3;', q:'输出是什么？', o:['9','7','6','3'], a:1, e:'先乘后加：2×3=6，1+6=7。', level:2, topic:'运算符优先级', difficulty:1, isPro:true },
-
-  // ═══════════════ 类型转换（3 题）═══════════════
-  { code:'cout << (int)3.7;', q:'输出是什么？', o:['3','4','3.7','错误'], a:0, e:'(int)3.7 截断小数部分，得到 3。', level:2, topic:'类型转换', difficulty:2 },
-  { code:'cout << (double)5 / 2;', q:'输出是什么？', o:['2','2.5','3','5/2'], a:1, e:'先转 double，5.0/2=2.5。', level:2, topic:'类型转换', difficulty:2, isPro:true },
-  { code:'cout << 5 / 2 + 5.0 / 2;', q:'输出是什么？', o:['2','4.5','5','2.5'], a:1, e:'5/2=2（整数除法），5.0/2=2.5，2+2.5=4.5。', level:3, topic:'类型转换', difficulty:3, isPro:true },
-
-  // ═══════════════ 字符串操作（3 题）═══════════════
-  { code:'string s = "abc";\nreverse(s.begin(), s.end());\ncout << s;', q:'输出是什么？', o:['abc','cba','acb','abcabc'], a:1, e:'reverse 反转字符串，abc → cba。', level:3, topic:'字符串', difficulty:2, isPro:true },
-  { code:'string s = "hello";\nfor (int i = s.length()-1; i >= 0; i--)\n  cout << s[i];', q:'输出是什么？', o:['hello','olleh','h','5'], a:1, e:'倒序输出，hello → olleh。', level:3, topic:'字符串', difficulty:3, isPro:true },
-  { code:'string s = "abc";\nchar t = s[0];\ns[0] = s[2];\ns[2] = t;\ncout << s;', q:'输出是什么？', o:['abc','cba','acb','aaa'], a:1, e:'交换首尾字符，abc → cba。', level:3, topic:'字符串', difficulty:3, isPro:true },
-
-  // ═══════════════ 洛谷 GESP 1 级真题（20 题）═══════════════
-  // 洛谷 B3834: 长方形面积（约数个数）
-  { code:'int A = 6;\nint cnt = 0;\nfor (int i = 1; i * i <= A; i++) {\n  if (A % i == 0) cnt++;\n}\ncout << cnt;', q:'输出是什么？', o:['2','3','4','1'], a:0, e:'6 的约数对：(1,6),(2,3)，i*i<=6 只检查到 i=2，cnt=2。', level:1, topic:'循环', difficulty:2, isPro:false },
-  { code:'int s = 24;\nint cnt = 0;\nfor (int i = 1; i * i <= s; i++) {\n  if (s % i == 0) cnt++;\n}\ncout << cnt;', q:'输出是什么？', o:['4','6','8','3'], a:0, e:'24 的约数对：(1,24),(2,12),(3,8),(4,6)，cnt=4。', level:1, topic:'循环', difficulty:2, isPro:false },
-
-  // 洛谷 B3835: 每月天数
-  { code:'int year = 2024, month = 2;\nint day;\nif (month == 2) {\n  if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) day = 29;\n  else day = 28;\n} else if (month == 4 || month == 6 || month == 9 || month == 11) day = 30;\nelse day = 31;\ncout << day;', q:'输出是什么？', o:['28','29','30','31'], a:1, e:'2024 是闰年，2 月有 29 天。', level:1, topic:'分支', difficulty:2, isPro:false },
-  { code:'int year = 2023, month = 2;\nint day;\nif (month == 2) {\n  if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) day = 29;\n  else day = 28;\n}\ncout << day;', q:'输出是什么？', o:['28','29','30','31'], a:0, e:'2023 不是闰年，2 月有 28 天。', level:1, topic:'分支', difficulty:2, isPro:false },
-
-  // 洛谷 B3838: 时间规划
-  { code:'int sh = 9, sm = 30;\nint eh = 11, em = 15;\nint total = (eh * 60 + em) - (sh * 60 + sm);\ncout << total;', q:'输出是什么？', o:['105','75','165','45'], a:0, e:'(11×60+15)-(9×60+30)=675-570=105 分钟。', level:1, topic:'基础运算', difficulty:1, isPro:false },
-  { code:'int sh = 14, sm = 45;\nint eh = 16, em = 20;\nint total = (eh * 60 + em) - (sh * 60 + sm);\ncout << total;', q:'输出是什么？', o:['95','75','105','85'], a:0, e:'(16×60+20)-(14×60+45)=980-885=95 分钟。', level:1, topic:'基础运算', difficulty:1, isPro:false },
-
-  // 洛谷 B3839: 累计相加
-  { code:'int n = 3;\nint sum = 0;\nfor (int i = 1; i <= n; i++)\n  for (int j = 1; j <= i; j++)\n    sum += j;\ncout << sum;', q:'输出是什么？', o:['6','10','14','3'], a:1, e:'i=1:1；i=2:1+2=3；i=3:1+2+3=6；总和=1+3+6=10。', level:1, topic:'嵌套循环', difficulty:2, isPro:false },
-  { code:'int n = 4;\nint sum = 0;\nfor (int i = 1; i <= n; i++)\n  for (int j = 1; j <= i; j++)\n    sum += j;\ncout << sum;', q:'输出是什么？', o:['10','20','14','15'], a:1, e:'1+3+6+10=20。', level:1, topic:'嵌套循环', difficulty:2, isPro:false },
-
-  // 洛谷 B3863: 买文具
-  { code:'int x = 2, y = 1, z = 3;\nint money = 20;\nint cost = x * 2 + y * 5 + z * 3;\ncout << money - cost;', q:'输出是什么？', o:['2','3','4','5'], a:0, e:'花费=2×2+1×5+3×3=4+5+9=18；剩余=20-18=2。', level:1, topic:'基础运算', difficulty:1, isPro:false },
-  { code:'int x = 1, y = 2, z = 1;\nint money = 15;\nint cost = x * 2 + y * 5 + z * 3;\nif (money >= cost) cout << "Yes";\nelse cout << "No";', q:'输出是什么？', o:['Yes','No','1','0'], a:0, e:'花费=1×2+2×5+1×3=15；15>=15，输出 Yes。', level:1, topic:'分支', difficulty:1, isPro:false },
-
-  // 洛谷 B3921: 小杨的考试
-  { code:'int n = 15;\nint ans = 0;\nwhile (n > 0) {\n  ans += n % 10;\n  n /= 10;\n}\ncout << ans;', q:'输出是什么？', o:['6','7','15','5'], a:0, e:'各位数字之和：1+5=6。', level:1, topic:'循环', difficulty:2, isPro:false },
-
-  // 洛谷 B3922: 小杨报数
-  { code:'for (int i = 1; i <= 20; i++) {\n  if (i % 3 == 0) continue;\n  cout << i << " ";\n}', q:'输出是什么？', o:['1 2 4 5 7 8 10 11 13 14 16 17 19 20','1 2 3 4 5 ... 20','3 6 9 12 15 18','1 2 4 5 7 8 10 11 13 14 16 17 19'], a:0, e:'跳过所有 3 的倍数（3,6,9,12,15,18），剩余数字全部输出。', level:2, topic:'循环', difficulty:2, isPro:false },
-
-  // 洛谷 B3952: 小杨买书
-  { code:'int money = 50;\nint price = 13;\nint book = money / price;\nint left = money % price;\ncout << book << " " << left;', q:'输出是什么？', o:['3 11','3 13','4 11','3 12'], a:0, e:'50/13=3（余 11），可以买 3 本，剩 11 元。', level:1, topic:'基础运算', difficulty:1, isPro:false },
-
-  // 洛谷 B3953: 找因数
-  { code:'int n = 12;\nint cnt = 0;\nfor (int i = 1; i <= n; i++) {\n  if (n % i == 0) cnt++;\n}\ncout << cnt;', q:'输出是什么？', o:['4','5','6','3'], a:2, e:'12 的因数：1,2,3,4,6,12，共 6 个。', level:2, topic:'循环', difficulty:2, isPro:false },
-
-  // 洛谷 B4000: 休息时间
-  { code:'int start = 9, end = 17;\nint rest = 0;\nfor (int t = start; t < end; t++) {\n  if (t == 12) rest++;\n}\ncout << rest;', q:'输出是什么？', o:['0','1','2','3'], a:1, e:'t 从 9 到 16，其中 t=12 时 rest++，所以 rest=1。', level:1, topic:'循环', difficulty:1, isPro:false },
-
-  // 洛谷 B4001: 立方数
-  { code:'int n = 27;\nbool flag = false;\nfor (int i = 1; i * i * i <= n; i++) {\n  if (i * i * i == n) flag = true;\n}\ncout << (flag ? "Yes" : "No");', q:'输出是什么？', o:['Yes','No','1','0'], a:0, e:'27=3³，是立方数。', level:2, topic:'循环', difficulty:2, isPro:false },
-
-  // 洛谷 B4034: 小杨购物
-  { code:'int n = 100, a = 12, b = 8;\ncout << n / (a + b);', q:'输出是什么？', o:['5','4','6','3'], a:0, e:'每件 A+B 共 20 元，100/20=5。', level:1, topic:'基础运算', difficulty:1, isPro:false },
-  { code:'int n = 50, a = 7, b = 11;\ncout << n / (a + b);', q:'输出是什么？', o:['2','3','4','1'], a:0, e:'每件 A+B 共 18 元，50/18=2.77...，向下取整=2。', level:1, topic:'基础运算', difficulty:1, isPro:false },
-
-  // 洛谷 B4258: 四舍五入
-  { code:'double x = 3.7;\ncout << (int)(x + 0.5);', q:'输出是什么？', o:['3','4','3.7','5'], a:1, e:'3.7+0.5=4.2，取整得 4，即四舍五入。', level:2, topic:'基础运算', difficulty:2, isPro:false },
-
-  // 洛谷 B4062: 温度转换
-  { code:'double c = 25.0;\ndouble f = c * 9 / 5 + 32;\ncout << (int)f;', q:'输出是什么？', o:['77','75','72','80'], a:0, e:'25×9/5+32=45+32=77。', level:1, topic:'基础运算', difficulty:1, isPro:false },
-
-  // 洛谷 B4496: 数字替换
-  { code:'int A = 1234;\nint B = 0, w = 1;\nwhile (A > 0) {\n  int c = A % 10;\n  if (c == 4) c = 8;\n  B += c * w;\n  w *= 10;\n  A /= 10;\n}\ncout << B;', q:'输出是什么？', o:['1238','1234','8234','1284'], a:0, e:'把数字中的 4 替换成 8，1234 变成 1238。', level:2, topic:'循环', difficulty:2, isPro:false }
+  // ═══ 洛谷 GESP 1 级真题（20 题）═══
+  { code:'int A = 6;\nint cnt = 0;\nfor (int i = 1; i * i <= A; i++) {\n  if (A % i == 0) cnt++;\n}\ncout << cnt;', q:'输出是什么？', o:['2','3','4','1'], a:0, e:'6 的约数对：(1,6),(2,3)，i*i<=6 只检查到 i=2，cnt=2。', level:1, topic:'循环', difficulty:2 },
+  { code:'int s = 24;\nint cnt = 0;\nfor (int i = 1; i * i <= s; i++) {\n  if (s % i == 0) cnt++;\n}\ncout << cnt;', q:'输出是什么？', o:['4','6','8','3'], a:0, e:'24 的约数对：(1,24),(2,12),(3,8),(4,6)，cnt=4。', level:1, topic:'循环', difficulty:2 },
+  { code:'int year = 2024, month = 2;\nint day;\nif (month == 2) {\n  if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) day = 29;\n  else day = 28;\n} else if (month == 4 || month == 6 || month == 9 || month == 11) day = 30;\nelse day = 31;\ncout << day;', q:'输出是什么？', o:['28','29','30','31'], a:1, e:'2024 是闰年，2 月有 29 天。', level:1, topic:'分支', difficulty:2 },
+  { code:'int year = 2023, month = 2;\nint day;\nif (month == 2) {\n  if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) day = 29;\n  else day = 28;\n}\ncout << day;', q:'输出是什么？', o:['28','29','30','31'], a:0, e:'2023 不是闰年，2 月 28 天。', level:1, topic:'分支', difficulty:2 },
+  { code:'int sh = 9, sm = 30;\nint eh = 11, em = 15;\nint total = (eh * 60 + em) - (sh * 60 + sm);\ncout << total;', q:'输出是什么？', o:['105','75','165','45'], a:0, e:'(11×60+15)-(9×60+30)=675-570=105 分钟。', level:1, topic:'基础运算', difficulty:1 },
+  { code:'int sh = 14, sm = 45;\nint eh = 16, em = 20;\nint total = (eh * 60 + em) - (sh * 60 + sm);\ncout << total;', q:'输出是什么？', o:['95','75','105','85'], a:0, e:'(16×60+20)-(14×60+45)=980-885=95 分钟。', level:1, topic:'基础运算', difficulty:1 },
+  { code:'int n = 3;\nint sum = 0;\nfor (int i = 1; i <= n; i++)\n  for (int j = 1; j <= i; j++)\n    sum += j;\ncout << sum;', q:'输出是什么？', o:['6','10','14','3'], a:1, e:'1+3+6=10。', level:1, topic:'嵌套循环', difficulty:2 },
+  { code:'int n = 4;\nint sum = 0;\nfor (int i = 1; i <= n; i++)\n  for (int j = 1; j <= i; j++)\n    sum += j;\ncout << sum;', q:'输出是什么？', o:['10','20','14','15'], a:1, e:'1+3+6+10=20。', level:1, topic:'嵌套循环', difficulty:2 },
+  { code:'int x = 2, y = 1, z = 3;\nint money = 20;\nint cost = x * 2 + y * 5 + z * 3;\ncout << money - cost;', q:'输出是什么？', o:['2','3','4','5'], a:0, e:'花费=18，剩余=2。', level:1, topic:'基础运算', difficulty:1 },
+  { code:'int x = 1, y = 2, z = 1;\nint money = 15;\nint cost = x * 2 + y * 5 + z * 3;\nif (money >= cost) cout << "Yes";\nelse cout << "No";', q:'输出是什么？', o:['Yes','No','1','0'], a:0, e:'花费=15，15>=15，Yes。', level:1, topic:'分支', difficulty:1 },
+  { code:'int n = 15;\nint ans = 0;\nwhile (n > 0) {\n  ans += n % 10;\n  n /= 10;\n}\ncout << ans;', q:'输出是什么？', o:['6','7','15','5'], a:0, e:'1+5=6。', level:1, topic:'循环', difficulty:2 },
+  { code:'for (int i = 1; i <= 20; i++) {\n  if (i % 3 == 0) continue;\n  cout << i << " ";\n}', q:'输出是什么？', o:['1 2 4 5 7 8 10 11 13 14 16 17 19 20','1 2 3 4 5 ... 20','3 6 9 12 15 18','1 2 4 5 7 8 10 11 13 14 16 17 19'], a:0, e:'跳过 3 的倍数。', level:2, topic:'循环', difficulty:2 },
+  { code:'int money = 50;\nint price = 13;\nint book = money / price;\nint left = money % price;\ncout << book << " " << left;', q:'输出是什么？', o:['3 11','3 13','4 11','3 12'], a:0, e:'50/13=3 余 11。', level:1, topic:'基础运算', difficulty:1 },
+  { code:'int n = 12;\nint cnt = 0;\nfor (int i = 1; i <= n; i++) {\n  if (n % i == 0) cnt++;\n}\ncout << cnt;', q:'输出是什么？', o:['4','5','6','3'], a:2, e:'1,2,3,4,6,12 共 6 个。', level:2, topic:'循环', difficulty:2 },
+  { code:'int start = 9, end = 17;\nint rest = 0;\nfor (int t = start; t < end; t++) {\n  if (t == 12) rest++;\n}\ncout << rest;', q:'输出是什么？', o:['0','1','2','3'], a:1, e:'t=12 时 rest++，rest=1。', level:1, topic:'循环', difficulty:1 },
+  { code:'int n = 27;\nbool flag = false;\nfor (int i = 1; i * i * i <= n; i++) {\n  if (i * i * i == n) flag = true;\n}\ncout << (flag ? "Yes" : "No");', q:'输出是什么？', o:['Yes','No','1','0'], a:0, e:'27=3³。', level:2, topic:'循环', difficulty:2 },
+  { code:'int n = 100, a = 12, b = 8;\ncout << n / (a + b);', q:'输出是什么？', o:['5','4','6','3'], a:0, e:'100/20=5。', level:1, topic:'基础运算', difficulty:1 },
+  { code:'int n = 50, a = 7, b = 11;\ncout << n / (a + b);', q:'输出是什么？', o:['2','3','4','1'], a:0, e:'50/18=2。', level:1, topic:'基础运算', difficulty:1 },
+  { code:'double x = 3.7;\ncout << (int)(x + 0.5);', q:'输出是什么？', o:['3','4','3.7','5'], a:1, e:'3.7+0.5=4.2，取整 4。', level:2, topic:'基础运算', difficulty:2 },
+  { code:'double c = 25.0;\ndouble f = c * 9 / 5 + 32;\ncout << (int)f;', q:'输出是什么？', o:['77','75','72','80'], a:0, e:'25×9/5+32=77。', level:1, topic:'基础运算', difficulty:1 },
+  { code:'int A = 1234;\nint B = 0, w = 1;\nwhile (A > 0) {\n  int c = A % 10;\n  if (c == 4) c = 8;\n  B += c * w;\n  w *= 10;\n  A /= 10;\n}\ncout << B;', q:'输出是什么？', o:['1238','1234','8234','1284'], a:0, e:'4 替换成 8，1234→1238。', level:2, topic:'循环', difficulty:2 }
 ];
-// 兜底：如果没粘贴题库，用默认 5 题
-if (typeof questions === 'undefined') {
-  var questions = [
-    { code:'int a = 5;\ncout << a + 3;', q:'输出？', o:['8','53','5+3','错'], a:0, e:'a=5,5+3=8', level:1, topic:'整数', difficulty:1, isPro:false },
-    { code:'int x = 7 % 3;\ncout << x;', q:'输出？', o:['2','1','3','0'], a:1, e:'7%3=1', level:1, topic:'取模', difficulty:1, isPro:false },
-    { code:'for (int i = 0; i < 3; i++) cout << i;', q:'输出？', o:['123','012','0123','3'], a:1, e:'0,1,2', level:1, topic:'循环', difficulty:1, isPro:false },
-    { code:'cout << \'A\' + 1;', q:'输出？', o:['A','B','66','65'], a:2, e:"'A'=65, +1=66", level:1, topic:'ASCII', difficulty:2, isPro:false },
-    { code:'int a = 5;\nint b = a++;\ncout << a << b;', q:'输出？', o:['55','66','56','65'], a:3, e:'后置自增：b=5,a=6', level:2, topic:'自增', difficulty:3, isPro:false }
-  ];
-}
 
-// ============================================================
-//  存储
-// ============================================================
-var STORE_KEY = 'gesp_gta_v4';
+// ═══ 完整代码题库（被抓后写代码复活）═══
+var fullCodeQuestions = [
+  { title: '1+2+...+n', desc: '输入正整数 n (1≤n≤10000)，输出 1+2+...+n 的结果。', sample: '输入: 5\n输出: 15', solution: 'int main() {\n  int n, sum = 0;\n  cin >> n;\n  for (int i = 1; i <= n; i++) sum += i;\n  cout << sum << endl;\n  return 0;\n}', hint: '用 for 循环从 1 累加到 n。', keywords: ['for', 'sum'] },
+  { title: '判断闰年', desc: '输入年份 year，判断是否闰年。是输出 "Yes"，否 "No"。\n闰年条件：能被4整除不能被100整除，或能被400整除。', sample: '输入: 2024\n输出: Yes', solution: 'int main() {\n  int y;\n  cin >> y;\n  if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) cout << "Yes";\n  else cout << "No";\n  return 0;\n}', hint: '用 % 判断整除，&& 和 || 组合条件。', keywords: ['%', 'if'] },
+  { title: '三个数最大值', desc: '输入三个整数 a, b, c，输出其中最大的一个。', sample: '输入: 3 7 5\n输出: 7', solution: 'int main() {\n  int a, b, c;\n  cin >> a >> b >> c;\n  int max = a;\n  if (b > max) max = b;\n  if (c > max) max = c;\n  cout << max;\n  return 0;\n}', hint: '用 if 语句逐个比较。', keywords: ['if'] },
+  { title: '阶乘', desc: '输入正整数 n (1≤n≤12)，输出 n! (n 的阶乘)。', sample: '输入: 5\n输出: 120', solution: 'int main() {\n  int n;\n  long long fact = 1;\n  cin >> n;\n  for (int i = 1; i <= n; i++) fact *= i;\n  cout << fact << endl;\n  return 0;\n}', hint: '用 for 从 1 乘到 n，long long 防溢出。', keywords: ['for', 'fact'] },
+  { title: '数字反转', desc: '输入正整数 n，输出其各位数字反转后的数。例 123→321。', sample: '输入: 123\n输出: 321', solution: 'int main() {\n  int n, rev = 0;\n  cin >> n;\n  while (n > 0) {\n    rev = rev * 10 + n % 10;\n    n /= 10;\n  }\n  cout << rev;\n  return 0;\n}', hint: '用 while，每次取最低位，n /= 10。', keywords: ['while', '%'] }
+];
+
+// ───── 存储 ─────
+var STORE_KEY = 'gesp_gta_v5';
 var store = {
   stats: { totalGames:0, totalScore:0, bestScore:0, totalQuestions:0, totalCorrect:0, topics:{}, wrongBook:[] },
   achievements: {}
@@ -381,7 +342,9 @@ var ACHIEVEMENTS = [
   { id:'quiz_50', name:'答题王', desc:'答对 50 题' },
   { id:'streak_5', name:'连击达人', desc:'连对 5 题' },
   { id:'level_3', name:'飞驰车手', desc:'第 3 关' },
-  { id:'nitro_100', name:'氮气大师', desc:'氮气 350 km/h' }
+  { id:'nitro_100', name:'氮气大师', desc:'氮气 350 km/h' },
+  { id:'escape_cop', name:'逃亡高手', desc:'成功逃出警车抓捕' },
+  { id:'code_hero', name:'代码英雄', desc:'写代码成功复活' }
 ];
 function unlockAchievement(id) {
   if (store.achievements[id]) return;
@@ -391,9 +354,7 @@ function unlockAchievement(id) {
   }
 }
 
-// ============================================================
-//  音效
-// ============================================================
+// ───── 音效 ─────
 var SFX = (function() {
   var ctx = null;
   function ensure() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} } if (ctx && ctx.state === 'suspended') ctx.resume(); return ctx; }
@@ -410,13 +371,12 @@ var SFX = (function() {
       case 'correct': beep(880, 0.15); setTimeout(function(){beep(1320, 0.2);}, 80); break;
       case 'wrong': beep(220, 0.3, 'sawtooth'); break;
       case 'levelup': beep(523, 0.15); setTimeout(function(){beep(659, 0.15);}, 100); setTimeout(function(){beep(784, 0.3);}, 200); break;
+      case 'siren': beep(1200, 0.1, 'square', 0.08); setTimeout(function(){beep(900, 0.1, 'square', 0.08);}, 150); break;
     }
   }};
 })();
 
-// ============================================================
-//  WebGL
-// ============================================================
+// ───── WebGL 初始化 ─────
 var cv = document.getElementById('cv');
 cv.width = window.innerWidth; cv.height = window.innerHeight;
 var gl = cv.getContext('webgl', { antialias:true, alpha:false });
@@ -434,7 +394,7 @@ function prog(vs, fs) {
   if (!v || !f) return null; gl.attachShader(p, v); gl.attachShader(p, f); gl.linkProgram(p);
   return p;
 }
-
+// ═══════════════ 段 3 开始 ═══════════════
 var MAIN_VS = 'attribute vec3 aPos;attribute vec3 aNormal;uniform mat4 uModel;uniform mat4 uView;uniform mat4 uProj;uniform mat4 uLightVP;varying vec3 vPos;varying vec3 vNormal;varying vec4 vLightPos;void main(){vec4 wp=uModel*vec4(aPos,1.0);vPos=wp.xyz;vNormal=mat3(uModel)*aNormal;vLightPos=uLightVP*wp;gl_Position=uProj*uView*wp;}';
 var MAIN_FS = 'precision highp float;varying vec3 vPos;varying vec3 vNormal;varying vec4 vLightPos;uniform vec3 uLightDir;uniform vec3 uLightColor;uniform vec3 uCamPos;uniform vec3 uFogColor;uniform vec3 uBaseColor;uniform float uMetallic;uniform float uRoughness;uniform float uEmissive;uniform float uIsBuilding;uniform float uReceiveShadow;uniform sampler2D uShadowMap;float unpackD(vec4 v){const vec4 b=vec4(1.0/(256.0*256.0*256.0),1.0/(256.0*256.0),1.0/256.0,1.0);return dot(v,b);}float shadowF(){if(uReceiveShadow<0.5)return 1.0;vec3 p=vLightPos.xyz/vLightPos.w;p=p*0.5+0.5;if(p.x<0.0||p.x>1.0||p.y<0.0||p.y>1.0||p.z>1.0)return 1.0;float bias=max(0.005*(1.0-dot(normalize(vNormal),normalize(uLightDir))),0.001);float s=0.0;vec2 tx=vec2(1.0/1024.0);for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){float d=unpackD(texture2D(uShadowMap,p.xy+vec2(float(x),float(y))*tx));s+=(p.z-bias>d)?0.0:1.0;}return s/9.0;}void main(){vec3 N=normalize(vNormal);vec3 L=normalize(uLightDir);vec3 V=normalize(uCamPos-vPos);vec3 H=normalize(L+V);vec3 albedo=uBaseColor;vec3 emissive=vec3(0.0);if(uIsBuilding>0.5&&abs(N.y)<0.5){float u=(abs(N.x)>0.5)?vPos.z:vPos.x;vec2 cell=vec2(u/4.0,vPos.y/4.0);vec2 f=fract(cell);float inWin=step(0.25,f.x)*step(f.x,0.75)*step(0.3,f.y)*step(f.y,0.8);float lit=step(0.55,fract(sin(dot(floor(cell),vec2(12.9898,78.233)))*43758.5453));albedo=mix(albedo,vec3(0.02,0.04,0.08),inWin);emissive+=vec3(1.0,0.85,0.5)*inWin*lit*1.5;}float NdotL=max(dot(N,L),0.0);float NdotH=max(dot(N,H),0.0);float sh=shadowF();vec3 diffuse=albedo*uLightColor*NdotL*sh;float specPow=mix(220.0,8.0,uRoughness);float spec=pow(NdotH,specPow);float specStr=mix(0.04,1.0,uMetallic)*(1.0-uRoughness);vec3 specular=uLightColor*spec*specStr*sh;vec3 skyC=vec3(0.5,0.3,0.6);vec3 gndC=vec3(0.12,0.08,0.16);vec3 hemi=mix(gndC,skyC,N.y*0.5+0.5);vec3 ambient=albedo*hemi*0.7;vec3 color=diffuse+specular+ambient+emissive+albedo*uEmissive;float dist=length(uCamPos-vPos);float fogF=smoothstep(80.0,220.0,dist);color=mix(color,uFogColor,fogF);gl_FragColor=vec4(color,1.0);}';
 var SH_VS = 'attribute vec3 aPos;uniform mat4 uModel;uniform mat4 uLightVP;void main(){gl_Position=uLightVP*uModel*vec4(aPos,1.0);}';
@@ -472,9 +432,7 @@ var BU = { Scene: gl.getUniformLocation(brightProg, 'uScene') };
 var BLU = { Tex: gl.getUniformLocation(blurProg, 'uTex'), Dir: gl.getUniformLocation(blurProg, 'uDir') };
 var CU = { Scene: gl.getUniformLocation(compProg, 'uScene'), Bloom: gl.getUniformLocation(compProg, 'uBloom') };
 
-// ============================================================
-//  矩阵
-// ============================================================
+// ───── 矩阵 ─────
 function m4p(fov, asp, near, far) { var f=1/Math.tan(fov/2), nf=1/(near-far); return new Float32Array([f/asp,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0]); }
 function m4o(l,r,b,t,n,f) { return new Float32Array([2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1]); }
 function norm(v) { var l=Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
@@ -494,9 +452,7 @@ function m4modelWheel(x, y, z, yaw, roll, sx, sy, sz) {
   ]);
 }
 
-// ============================================================
-//  几何体
-// ============================================================
+// ───── 几何体 ─────
 var boxData = (function() {
   var v=[], h=0.5;
   function face(p0,p1,p2,p3,n) {
@@ -541,9 +497,7 @@ var quadVBO = gl.createBuffer();
 gl.bindBuffer(gl.ARRAY_BUFFER, quadVBO);
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
 
-// ============================================================
-//  FBO
-// ============================================================
+// ───── FBO ─────
 function mkFBO(w,h,withD) {
   var fbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
   var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
@@ -562,40 +516,32 @@ var bh = Math.max(1,Math.floor(cv.height/BLOOM_DOWN));
 var bloomA = mkFBO(bw, bh, false);
 var bloomB = mkFBO(bw, bh, false);
 
-// ============================================================
-//  游戏状态
-// ============================================================
+// ───── 游戏状态 ─────
 var state = 'menu';
 var keys = {};
 var person = { x:500, z:500, yaw:0, speed:0, walkPhase:0, moving:false };
 var viper = { x:500, z:515, yaw:0, speed:0, nitro:100, nitroOn:false, hitNitro100:false, wheelRoll:0, braking:false };
 var cops = [];
 var cam = { x:500, y:2.5, z:495, tx:500, ty:1.4, tz:500 };
-var data = { level:1, score:0, lives:3, timeLeft:30, timeMax:30, qAns:0, qCorrect:0, streak:0, maxStreak:0 };
+var data = { level:1, score:0, lives:3, timeLeft:30, timeMax:30, qAns:0, qCorrect:0, streak:0, maxStreak:0,
+  captureActive:false, captureProgress:0, captureTimer:0, captureDuration:20 };
 var buildings = [];
 var streetProps = [];
-var walls = [];  // ⭐ 新增
-
+var walls = [];
 var lightDir = norm([0.5,0.8,0.4]);
 var lightColor = [1.0,0.9,0.75];
 var fogColor = [0.55,0.25,0.4];
-
 function hex(h) { return [parseInt(h.substr(1,2),16)/255, parseInt(h.substr(3,2),16)/255, parseInt(h.substr(5,2),16)/255]; }
 function rgbS(c, s) { return [c[0]*s, c[1]*s, c[2]*s]; }
-
 function isRoadGrid(i, j) { return (i % ROAD_MOD === 0) || (j % ROAD_MOD === 0); }
 
-// ============================================================
-//  ⭐ 城市生成（新增墙 + 街景升级）
-// ============================================================
+// ───── 城市生成 ─────
 function generateCity() {
   buildings = []; streetProps = []; cops = []; walls = [];
   var colors = ['#f8a5c2','#5ce1e6','#ffd93d','#b19cd9','#7dd87d','#ff8c94','#a5b4fc','#ffb347'];
   var neonColors = ['#ff6b9d','#ffdb58','#5ce1e6','#b19cd9'];
-
   for (var i = 0; i < GRID; i++) {
     for (var j = 0; j < GRID; j++) {
-      // ⭐ 边缘墙：i=19 或 j=19 是墙
       if (i === GRID - 1 || j === GRID - 1) {
         walls.push({ x: i*CELL+CELL/2, z: j*CELL+CELL/2, sx: CELL, sz: CELL, h: 25 });
         continue;
@@ -607,55 +553,24 @@ function generateCity() {
         color:hex(colors[Math.floor(Math.random() * colors.length)]),
         hasNeon:Math.random() < 0.5,
         neonColor:hex(neonColors[Math.floor(Math.random() * neonColors.length)]) });
-
-      // ⭐ 街景升级：更多元素
-      // 路灯
       streetProps.push({ x:cx - size/2 - 1, z:cz, type:'lamp' });
       streetProps.push({ x:cx + size/2 + 1, z:cz, type:'lamp' });
-      // 长椅
       streetProps.push({ x:cx - size/2 - 1.5, z:cz + 5, type:'bench', yaw:Math.PI/2 });
       streetProps.push({ x:cx + size/2 + 1.5, z:cz - 5, type:'bench', yaw:-Math.PI/2 });
-      // 树
       if (Math.random() < 0.6) {
         streetProps.push({ x:cx - size/2 - 2, z:cz - size/2 + 6, type:'tree' });
         streetProps.push({ x:cx + size/2 + 2, z:cz + size/2 - 6, type:'tree' });
       }
-      // ⭐ 电话亭
-      if (Math.random() < 0.4) {
-        streetProps.push({ x:cx - size/2 - 1, z:cz - 10, type:'phonebooth' });
-      }
-      // ⭐ 邮筒
-      if (Math.random() < 0.5) {
-        streetProps.push({ x:cx + size/2 + 1, z:cz + 10, type:'mailbox' });
-      }
-      // ⭐ 垃圾桶
-      if (Math.random() < 0.6) {
-        streetProps.push({ x:cx - size/2 - 1.2, z:cz - 14, type:'trashcan' });
-      }
-      // ⭐ 自动售货机
-      if (Math.random() < 0.35) {
-        streetProps.push({ x:cx + size/2 + 1.2, z:cz - 12, type:'vending' });
-      }
-      // ⭐ 广告牌
-      if (Math.random() < 0.5) {
-        streetProps.push({ x:cx, z:cz, type:'billboard', yaw:0, bh:h });
-      }
-      // ⭐ 电线杆
-      if (Math.random() < 0.3) {
-        streetProps.push({ x:cx + size/2 + 3, z:cz + 8, type:'pole' });
-      }
-      // ⭐ 消防栓
-      if (Math.random() < 0.3) {
-        streetProps.push({ x:cx - size/2 - 1.5, z:cz + 12, type:'hydrant' });
-      }
+      if (Math.random() < 0.4) streetProps.push({ x:cx - size/2 - 1, z:cz - 10, type:'phonebooth' });
+      if (Math.random() < 0.5) streetProps.push({ x:cx + size/2 + 1, z:cz + 10, type:'mailbox' });
+      if (Math.random() < 0.6) streetProps.push({ x:cx - size/2 - 1.2, z:cz - 14, type:'trashcan' });
+      if (Math.random() < 0.35) streetProps.push({ x:cx + size/2 + 1.2, z:cz - 12, type:'vending' });
+      if (Math.random() < 0.5) streetProps.push({ x:cx, z:cz, type:'billboard', bh:h });
+      if (Math.random() < 0.3) streetProps.push({ x:cx - size/2 - 1.5, z:cz + 12, type:'hydrant' });
     }
   }
-
-  // ⭐ 外部边界墙（左、底，右侧/顶侧由 i=19/j=19 的墙覆盖）
-  walls.push({ x: -20, z: WORLD/2, sx: 40, sz: WORLD+80, h: 30, boundary: true });
-  walls.push({ x: WORLD/2, z: -20, sx: WORLD+80, sz: 40, h: 30, boundary: true });
-
-  // 红绿灯（每个路口 4 角）
+  walls.push({ x: -20, z: WORLD/2, sx: 40, sz: WORLD+80, h: 30 });
+  walls.push({ x: WORLD/2, z: -20, sx: WORLD+80, sz: 40, h: 30 });
   for (var i = 0; i < GRID; i++) {
     if (i % ROAD_MOD !== 0) continue;
     for (var j = 0; j < GRID; j++) {
@@ -667,24 +582,18 @@ function generateCity() {
       streetProps.push({ x:cx + 22, z:cz + 22, type:'trafficlight', phase:i+j });
     }
   }
-  // 井盖
   for (var k = 0; k < 60; k++) {
     var x = Math.random() * WORLD, z = Math.random() * WORLD;
     if (isRoadGrid(Math.floor(x/CELL), Math.floor(z/CELL))) streetProps.push({ x:x, z:z, type:'manhole' });
   }
-
-  // 警车
   cops.push({ x:200, z:600, yaw:Math.PI/2, speed:0, maxSpeed:SP.copCruise, chase:false, path:null, smoothPath:null, pathIndex:0, smoothPathIndex:0, lastTargetGX:-1, lastTargetGZ:-1, predictTime:2.5, turnCooldown:0, lastPos:null, stuckTimer:0 });
   cops.push({ x:620, z:200, yaw:0, speed:0, maxSpeed:SP.copCruise, chase:false, path:null, smoothPath:null, pathIndex:0, smoothPathIndex:0, lastTargetGX:-1, lastTargetGZ:-1, predictTime:2.5, turnCooldown:0, lastPos:null, stuckTimer:0 });
 }
 
-// ============================================================
-//  ⭐ 碰撞（加墙）
-// ============================================================
+// ───── 碰撞 ─────
 function isInBuilding(x, z) {
   var i = Math.floor(x / CELL), j = Math.floor(z / CELL);
   if (i < 0 || i >= GRID || j < 0 || j >= GRID) return true;
-  // ⭐ 边缘墙
   if (i === GRID - 1 || j === GRID - 1) return true;
   if (isRoadGrid(i, j)) return false;
   var rx = x - i * CELL, rz = z - j * CELL;
@@ -702,9 +611,7 @@ function carInBuilding(x, z, yaw, halfW, halfL) {
   return false;
 }
 
-// ============================================================
-//  A* 寻路
-// ============================================================
+// ───── A* 寻路 ─────
 function nearestRoadGrid(g) { var mod = ((g % ROAD_MOD) + ROAD_MOD) % ROAD_MOD; if (mod === 0) return g; if (mod === 1) return g - 1; return g + 1; }
 function heur(gx, gz, tx, tz) { var dx = gx - tx, dz = gz - tz; return Math.sqrt(dx*dx + dz*dz); }
 function aStar(sgx, sgz, tgx, tgz) {
@@ -767,10 +674,7 @@ function smoothPath(path, startX, startZ) {
   }
   return result;
 }
-
-// ============================================================
-//  渲染工具
-// ============================================================
+  // ═══════════════ 段 4 开始 ═══════════════
 var proj, view, lightVP;
 
 function useMain() {
@@ -828,9 +732,6 @@ function dsh(x,y,z,sx,sy,sz,yaw) {
   gl.drawArrays(gl.TRIANGLES, 0, BOX.count);
 }
 
-// ============================================================
-//  渲染：阴影
-// ============================================================
 function renderShadowPass() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFBO.fbo);
   gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
@@ -843,7 +744,6 @@ function renderShadowPass() {
     if (dx*dx + dz*dz > 200*200) continue;
     dsh(b.x, b.h/2, b.z, b.size, b.h, b.size, 0);
   }
-  // ⭐ 墙阴影
   for (var i = 0; i < walls.length; i++) {
     var w = walls[i];
     var dx = w.x - cam.x, dz = w.z - cam.z;
@@ -866,9 +766,6 @@ function renderSky() {
   gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
 }
 
-// ============================================================
-//  ⭐ 渲染：车轮（5 层 + 旋转）
-// ============================================================
 function renderWheel(wx, wy, wz, r, w, yaw, roll) {
   drawWheelGeo(wx, wy, wz, yaw, roll, w, r, [0.05,0.05,0.06], 0.1, 0.9, 0);
   drawWheelGeo(wx, wy, wz, yaw, roll, w*1.02, r*0.92, [0.03,0.03,0.04], 0.05, 0.9, 0);
@@ -877,9 +774,6 @@ function renderWheel(wx, wy, wz, r, w, yaw, roll) {
   drawWheelGeo(wx, wy, wz, yaw, roll, w*1.10, r*0.20, [0.15,0.15,0.18], 0.8, 0.3, 0);
 }
 
-// ============================================================
-//  ⭐ 渲染：蝰蛇 GTS-R（含新细节）
-// ============================================================
 function renderViper() {
   var vx = viper.x, vz = viper.z, vyaw = viper.yaw;
   var cy = Math.cos(vyaw), sy = Math.sin(vyaw);
@@ -889,72 +783,42 @@ function renderViper() {
   var yellow = [1.0,0.95,0.55], redLight = [1.0,0.1,0.05];
   var brake = viper.braking ? 4.5 : 2.5;
 
-  // 底盘
   db(vx, 0.28, vz, 1.88, 0.12, 4.35, vyaw, black, 0.2, 0.5, 0);
   db(vx + rx*0.94, 0.35, vz + rz*0.94, 0.05, 0.35, 3.8, vyaw, black, 0.3, 0.4, 0);
   db(vx - rx*0.94, 0.35, vz - rz*0.94, 0.05, 0.35, 3.8, vyaw, black, 0.3, 0.4, 0);
-  // 车身
   db(vx, 0.72, vz, 1.92, 0.5, 4.25, vyaw, red, 0.85, 0.15, 0);
-  // 长车头
   db(vx + fx*1.35, 0.85, vz + fz*1.35, 1.88, 0.42, 1.55, vyaw, darkRed, 0.85, 0.15, 0);
   db(vx + fx*1.1, 1.05, vz + fz*1.1, 1.3, 0.12, 1.9, vyaw, darkRed, 0.85, 0.15, 0);
-  // 双白条
   db(vx + fx*1.35 + rx*0.4, 1.09, vz + fz*1.35 + rz*0.4, 0.28, 0.03, 1.55, vyaw, white, 0.3, 0.4, 0.08);
   db(vx + fx*1.35 - rx*0.4, 1.09, vz + fz*1.35 - rz*0.4, 0.28, 0.03, 1.55, vyaw, white, 0.3, 0.4, 0.08);
   db(vx - fx*0.15, 1.72, vz - fz*0.15, 0.28, 0.03, 1.2, vyaw, white, 0.3, 0.4, 0.08);
-  // 引擎盖锁扣
   db(vx + fx*2.0 + rx*0.35, 1.06, vz + fz*2.0 + rz*0.35, 0.15, 0.04, 0.15, vyaw, chrome, 0.9, 0.15, 0);
   db(vx + fx*2.0 - rx*0.35, 1.06, vz + fz*2.0 - rz*0.35, 0.15, 0.04, 0.15, vyaw, chrome, 0.9, 0.15, 0);
-  // 进气口
   db(vx + fx*1.85 + rx*0.5, 1.15, vz + fz*1.85 + rz*0.5, 0.35, 0.1, 0.55, vyaw, black, 0.3, 0.5, 0);
   db(vx + fx*1.85 - rx*0.5, 1.15, vz + fz*1.85 - rz*0.5, 0.35, 0.1, 0.55, vyaw, black, 0.3, 0.5, 0);
-  // 驾驶舱
   db(vx, 1.12, vz, 1.86, 0.55, 1.62, vyaw, darkRed, 0.85, 0.15, 0);
-  // 车顶
   db(vx - fx*0.1, 1.58, vz - fz*0.1, 1.4, 0.15, 1.25, vyaw, darkRed, 0.85, 0.15, 0);
-  // 挡风玻璃
   db(vx + fx*0.85, 1.33, vz + fz*0.85, 1.4, 0.05, 0.4, vyaw, glass, 0.6, 0.05, 0);
-  // 侧窗
   db(vx + rx*0.94, 1.38, vz + rz*0.94, 0.06, 0.38, 1.15, vyaw, glass, 0.6, 0.05, 0);
   db(vx - rx*0.94, 1.38, vz - rz*0.94, 0.06, 0.38, 1.15, vyaw, glass, 0.6, 0.05, 0);
-  // 后窗
   db(vx - fx*0.95, 1.38, vz - fz*0.95, 1.3, 0.05, 0.35, vyaw, glass, 0.6, 0.05, 0);
-  // 车门把手
   db(vx + rx*1.0, 1.05, vz + rz*1.0, 0.05, 0.08, 0.25, vyaw, chrome, 0.9, 0.15, 0);
   db(vx - rx*1.0, 1.05, vz - rz*1.0, 0.05, 0.08, 0.25, vyaw, chrome, 0.9, 0.15, 0);
-  // 后视镜
   db(vx + fx*0.55 + rx*1.05, 1.35, vz + fz*0.55 + rz*1.05, 0.18, 0.12, 0.22, vyaw, black, 0.4, 0.4, 0);
   db(vx + fx*0.55 - rx*1.05, 1.35, vz + fz*0.55 - rz*1.05, 0.18, 0.12, 0.22, vyaw, black, 0.4, 0.4, 0);
-  // 尾翼
   db(vx - fx*2.0, 1.5, vz - fz*2.0, 1.86, 0.08, 0.36, vyaw, black, 0.5, 0.25, 0);
   db(vx - fx*2.0 + rx*0.72, 1.35, vz - fz*2.0 + rz*0.72, 0.06, 0.3, 0.06, vyaw, black, 0.5, 0.3, 0);
   db(vx - fx*2.0 - rx*0.72, 1.35, vz - fz*2.0 - rz*0.72, 0.06, 0.3, 0.06, vyaw, black, 0.5, 0.3, 0);
-  // ⭐ 新增：车门缝（黑色细线）
-  db(vx + rx*0.96, 0.85, vz + rz*0.96, 0.02, 0.4, 0.02, vyaw, [0.02,0.02,0.02], 0, 0.9, 0);
-  db(vx - rx*0.96, 0.85, vz - rz*0.96, 0.02, 0.4, 0.02, vyaw, [0.02,0.02,0.02], 0, 0.9, 0);
-  // ⭐ 新增：引擎盖缝
-  db(vx + fx*0.55, 1.08, vz + fz*0.55, 1.5, 0.02, 0.02, vyaw, [0.02,0.02,0.02], 0, 0.9, 0);
-  // ⭐ 新增：蛇头车标（黄色小三角）
-  db(vx + fx*2.15, 1.0, vz + fz*2.15, 0.2, 0.15, 0.05, vyaw, [1.0,0.8,0.1], 0.9, 0.15, 0);
-  // ⭐ 新增：天窗（半透明黑）
-  db(vx - fx*0.1, 1.65, vz - fz*0.1, 0.8, 0.02, 0.6, vyaw, [0.05,0.1,0.15], 0.6, 0.1, 0);
-  // ⭐ 新增：前格栅十字标志
-  db(vx + fx*2.2, 0.7, vz + fz*2.2, 1.4, 0.2, 0.05, vyaw, [0.05,0.05,0.05], 0.4, 0.4, 0);
-  db(vx + fx*2.2, 0.7, vz + fz*2.2, 0.1, 0.4, 0.05, vyaw, [0.9,0.9,0.9], 0.9, 0.15, 0);
-  // 车灯
   gl.uniform1f(MA.ReceiveShadow, 0);
   ds(vx + fx*2.15 + rx*0.62, 0.88, vz + fz*2.15 + rz*0.62, 0.12, yellow, 0, 0.1, 3.5);
   ds(vx + fx*2.15 - rx*0.62, 0.88, vz + fz*2.15 - rz*0.62, 0.12, yellow, 0, 0.1, 3.5);
   ds(vx - fx*2.15 + rx*0.6, 0.85, vz - fz*2.15 + rz*0.6, 0.14, redLight, 0, 0.1, brake);
   ds(vx - fx*2.15 - rx*0.6, 0.85, vz - fz*2.15 - rz*0.6, 0.14, redLight, 0, 0.1, brake);
   gl.uniform1f(MA.ReceiveShadow, 1);
-  // 前唇
   db(vx + fx*2.1, 0.35, vz + fz*2.1, 1.92, 0.08, 0.5, vyaw, black, 0.3, 0.4, 0);
   db(vx + fx*2.28, 0.35, vz + fz*2.28, 1.85, 0.08, 0.15, vyaw, red, 0.6, 0.25, 0);
-  // 排气
   db(vx - fx*1.2 - rx*1.0, 0.55, vz - fz*1.2 - rz*1.0, 0.05, 0.15, 0.4, vyaw, chrome, 0.95, 0.1, 0);
   db(vx - fx*1.2 + rx*1.0, 0.55, vz - fz*1.2 + rz*1.0, 0.05, 0.15, 0.4, vyaw, chrome, 0.95, 0.1, 0);
-  // 氮气火焰
   if (viper.nitroOn) {
     gl.uniform1f(MA.ReceiveShadow, 0);
     ds(vx - fx*2.25 + rx*0.4, 0.5, vz - fz*2.25 + rz*0.4, 0.22, [0.3,0.7,1.0], 0, 0.1, 4.0);
@@ -963,16 +827,12 @@ function renderViper() {
     ds(vx - fx*2.35 - rx*0.4, 0.5, vz - fz*2.35 - rz*0.4, 0.12, [1.0,1.0,1.0], 0, 0.1, 6.0);
     gl.uniform1f(MA.ReceiveShadow, 1);
   }
-  // 车轮
   var wf = [[fx*1.25 + rx*0.85, fz*1.25 + rz*0.85], [fx*1.25 - rx*0.85, fz*1.25 - rz*0.85]];
   var wr = [[-fx*1.25 + rx*0.85, -fz*1.25 + rz*0.85], [-fx*1.25 - rx*0.85, -fz*1.25 - rz*0.85]];
   for (var i = 0; i < 2; i++) renderWheel(vx + wf[i][0], WHEEL_R_FRONT, vz + wf[i][1], WHEEL_R_FRONT, WHEEL_WIDTH, vyaw, viper.wheelRoll);
   for (var i = 0; i < 2; i++) renderWheel(vx + wr[i][0], WHEEL_R_REAR, vz + wr[i][1], WHEEL_R_REAR, WHEEL_WIDTH + 0.02, vyaw, viper.wheelRoll * 1.1);
 }
 
-// ============================================================
-//  ⭐ 渲染：人物（含背包 + 帽子）
-// ============================================================
 function renderPerson() {
   var px = person.x, pz = person.z, pyaw = person.yaw;
   var cy = Math.cos(pyaw), sy = Math.sin(pyaw);
@@ -980,31 +840,21 @@ function renderPerson() {
   var legSwing = person.moving ? Math.sin(person.walkPhase) * 0.3 : 0;
   var armSwing = person.moving ? Math.sin(person.walkPhase) * 0.25 : 0;
   var skin = [0.95,0.78,0.62], shirt = [0.28,0.45,0.78], pants = [0.12,0.12,0.25], shoe = [0.06,0.06,0.06], hair = [0.1,0.07,0.04];
-  // 腿
   dc(px + fx*legSwing + rx*0.12, 0.55, pz + fz*legSwing + rz*0.12, 0.09, 0.85, pyaw, pants, 0.2, 0.7, 0);
   dc(px - fx*legSwing - rx*0.12, 0.55, pz - fz*legSwing - rz*0.12, 0.09, 0.85, pyaw, pants, 0.2, 0.7, 0);
-  // 鞋
   ds(px + fx*legSwing + rx*0.12 + fx*0.08, 0.08, pz + fz*legSwing + rz*0.12 + fz*0.08, 0.1, shoe, 0.1, 0.5, 0);
   ds(px - fx*legSwing - rx*0.12 + fx*0.08, 0.08, pz - fz*legSwing - rz*0.12 + fz*0.08, 0.1, shoe, 0.1, 0.5, 0);
-  // 身体
   ds(px, 1.2, pz, 0.22, shirt, 0.2, 0.7, 0);
   db(px, 1.2, pz, 0.42, 0.6, 0.28, pyaw, shirt, 0.2, 0.7, 0);
-  // 手臂
   dc(px + rx*0.28 + fx*armSwing, 1.25, pz + rz*0.28 + fz*armSwing, 0.08, 0.6, pyaw, shirt, 0.2, 0.7, 0);
   dc(px - rx*0.28 - fx*armSwing, 1.25, pz - rz*0.28 - fz*armSwing, 0.08, 0.6, pyaw, shirt, 0.2, 0.7, 0);
-  // 手
   ds(px + rx*0.28 + fx*armSwing, 0.9, pz + rz*0.28 + fz*armSwing, 0.09, skin, 0.1, 0.6, 0);
   ds(px - rx*0.28 - fx*armSwing, 0.9, pz - rz*0.28 - fz*armSwing, 0.09, skin, 0.1, 0.6, 0);
-  // 头
   ds(px, 1.62, pz, 0.2, skin, 0.1, 0.5, 0);
-  // 头发
   ds(px, 1.7, pz - fz*0.02, 0.19, hair, 0.1, 0.7, 0);
-  // ⭐ 新增：背包（在背后）
   ds(px - fx*0.22, 1.25, pz - fz*0.22, 0.2, [0.3,0.3,0.5], 0.2, 0.7, 0);
-  // ⭐ 新增：帽子（帽檐 + 帽顶）
   ds(px, 1.82, pz, 0.21, [0.2,0.2,0.3], 0.1, 0.7, 0);
   db(px + fx*0.15, 1.72, pz + fz*0.15, 0.32, 0.05, 0.32, pyaw, [0.2,0.2,0.3], 0.1, 0.7, 0);
-  // ⭐ 新增：眼睛
   ds(px + fx*0.18 + rx*0.07, 1.62, pz + fz*0.18 + rz*0.07, 0.03, [0.04,0.04,0.04], 0, 0.2, 0);
   ds(px + fx*0.18 - rx*0.07, 1.62, pz + fz*0.18 - rz*0.07, 0.03, [0.04,0.04,0.04], 0, 0.2, 0);
 }
@@ -1038,9 +888,6 @@ function renderCop(c) {
   for (var i = 0; i < 2; i++) renderWheel(cx + wr[i][0], WHEEL_R_REAR, cz + wr[i][1], WHEEL_R_REAR, WHEEL_WIDTH, cyaw, copRoll);
 }
 
-// ============================================================
-//  ⭐ 渲染：街景道具（+ 新类型）
-// ============================================================
 function renderStreetProp(p) {
   var dx = p.x - cam.x, dz = p.z - cam.z;
   if (dx*dx + dz*dz > 100*100) return;
@@ -1073,48 +920,33 @@ function renderStreetProp(p) {
   } else if (p.type === 'manhole') {
     dc(p.x, 0.06, p.z, 0.4, 0.04, 0, [0.15,0.15,0.2], 0.4, 0.7, 0);
   } else if (p.type === 'phonebooth') {
-    // ⭐ 红色电话亭
     db(p.x, 1.2, p.z, 0.9, 2.4, 0.9, 0, [0.85,0.15,0.1], 0.1, 0.6, 0);
     db(p.x, 2.5, p.z, 1.1, 0.2, 1.1, 0, [0.85,0.15,0.1], 0.1, 0.6, 0);
     db(p.x, 1.3, p.z + 0.45, 0.6, 1.2, 0.05, 0, [0.7,0.85,0.95], 0.3, 0.1, 0);
   } else if (p.type === 'mailbox') {
-    // ⭐ 绿色邮筒
     dc(p.x, 0.7, p.z, 0.35, 1.4, 0, [0.1,0.5,0.2], 0.3, 0.4, 0);
     ds(p.x, 1.5, p.z, 0.35, [0.1,0.5,0.2], 0.3, 0.4, 0);
     db(p.x, 1.0, p.z + 0.35, 0.3, 0.1, 0.05, 0, [0.02,0.02,0.02], 0, 0.5, 0);
   } else if (p.type === 'trashcan') {
-    // ⭐ 垃圾桶
     dc(p.x, 0.5, p.z, 0.3, 1.0, 0, [0.15,0.25,0.15], 0.3, 0.5, 0);
     dc(p.x, 1.05, p.z, 0.32, 0.08, 0, [0.08,0.1,0.08], 0.5, 0.3, 0);
   } else if (p.type === 'vending') {
-    // ⭐ 自动售货机
     db(p.x, 1.0, p.z, 1.2, 2.0, 0.8, 0, [0.15,0.15,0.2], 0.3, 0.4, 0);
     gl.uniform1f(MA.ReceiveShadow, 0);
     db(p.x, 1.3, p.z + 0.42, 0.9, 0.9, 0.05, 0, [1.0,0.9,0.5], 0, 0.3, 1.5);
     gl.uniform1f(MA.ReceiveShadow, 1);
   } else if (p.type === 'billboard') {
-    // ⭐ 广告牌（建筑顶部）
     var bh = p.bh || 30;
     db(p.x, bh + 4, p.z, 8, 4, 0.4, 0, [0.15,0.15,0.2], 0.4, 0.5, 0);
     gl.uniform1f(MA.ReceiveShadow, 0);
     db(p.x, bh + 4, p.z + 0.25, 7.5, 3.5, 0.1, 0, [1.0,0.3,0.5], 0, 0.2, 1.2);
     gl.uniform1f(MA.ReceiveShadow, 1);
-  } else if (p.type === 'pole') {
-    // ⭐ 电线杆
-    dc(p.x, 4, p.z, 0.15, 8, 0, [0.35,0.25,0.15], 0.1, 0.7, 0);
-    db(p.x, 7.5, p.z, 2, 0.1, 0.1, 0, [0.35,0.25,0.15], 0.1, 0.7, 0);
-    ds(p.x - 0.8, 7.7, p.z, 0.08, [0.9,0.9,0.9], 0.4, 0.3, 0);
-    ds(p.x + 0.8, 7.7, p.z, 0.08, [0.9,0.9,0.9], 0.4, 0.3, 0);
   } else if (p.type === 'hydrant') {
-    // ⭐ 消防栓
     dc(p.x, 0.3, p.z, 0.12, 0.6, 0, [0.85,0.15,0.1], 0.3, 0.4, 0);
     ds(p.x, 0.65, p.z, 0.12, [0.85,0.15,0.1], 0.3, 0.4, 0);
   }
 }
 
-// ============================================================
-//  ⭐ 渲染：主场景（含墙）
-// ============================================================
 function renderMainPass() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFBO.fbo);
   gl.viewport(0, 0, cv.width, cv.height);
@@ -1124,8 +956,6 @@ function renderMainPass() {
   gl.uniform1f(MA.IsBuilding, 0);
   gl.uniform1f(MA.ReceiveShadow, 1);
   db(WORLD/2, -0.5, WORLD/2, WORLD, 1, WORLD, 0, [0.22,0.18,0.28], 0, 0.9, 0);
-
-  // 人行道
   for (var i = 0; i < buildings.length; i++) {
     var b = buildings[i];
     var dx = b.x - cam.x, dz = b.z - cam.z;
@@ -1136,8 +966,6 @@ function renderMainPass() {
     db(b.x - sz/2 - 1, 0.15, b.z, 2, 0.3, sz + 2, 0, [0.5,0.5,0.55], 0, 0.9, 0);
     db(b.x + sz/2 + 1, 0.15, b.z, 2, 0.3, sz + 2, 0, [0.5,0.5,0.55], 0, 0.9, 0);
   }
-
-  // 道路虚线
   for (var i = 0; i < GRID; i++) {
     if (i % ROAD_MOD !== 0) continue;
     var x = i * CELL + CELL/2;
@@ -1146,8 +974,6 @@ function renderMainPass() {
       db(x, 0.05, z + 2, 0.2, 0.05, 3, 0, [1.0,0.85,0.35], 0, 0.5, 0.3);
     }
   }
-
-  // 斑马线
   for (var i = 0; i < GRID; i++) {
     if (i % ROAD_MOD !== 0) continue;
     for (var j = 0; j < GRID; j++) {
@@ -1166,8 +992,6 @@ function renderMainPass() {
       }
     }
   }
-
-  // 建筑
   gl.uniform1f(MA.IsBuilding, 1);
   for (var i = 0; i < buildings.length; i++) {
     var b = buildings[i];
@@ -1189,30 +1013,21 @@ function renderMainPass() {
     gl.uniform1f(MA.ReceiveShadow, 1);
     gl.uniform1f(MA.IsBuilding, 1);
   }
-
-  // ⭐ 墙
   gl.uniform1f(MA.IsBuilding, 0);
   gl.uniform1f(MA.ReceiveShadow, 1);
   for (var i = 0; i < walls.length; i++) {
     var w = walls[i];
     var dx = w.x - cam.x, dz = w.z - cam.z;
     if (dx*dx + dz*dz > 250*250) continue;
-    // 墙主体（灰色）
     db(w.x, w.h/2, w.z, w.sx, w.h, w.sz, 0, [0.35,0.35,0.4], 0, 0.85, 0);
-    // 墙顶霓虹条（发光）
     gl.uniform1f(MA.ReceiveShadow, 0);
     db(w.x, w.h + 0.4, w.z, w.sx * 0.95, 0.6, w.sz * 0.95, 0, [0.4,0.8,1.0], 0, 0.3, 2.0);
     gl.uniform1f(MA.ReceiveShadow, 1);
   }
-
-  // 街景道具
   for (var i = 0; i < streetProps.length; i++) renderStreetProp(streetProps[i]);
-
-  // 车辆
   if (state === 'walking' || state === 'near_viper' || state === 'driving') renderViper();
   if (state === 'walking' || state === 'near_viper') renderPerson();
   for (var i = 0; i < cops.length; i++) renderCop(cops[i]);
-
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 }
 
@@ -1280,9 +1095,7 @@ function render() {
   renderComposite();
 }
 
-// ============================================================
-//  警车 AI（+ 卡住检测）
-// ============================================================
+// ───── 警车 AI ─────
 function updateCopAI(c, dt, chasing) {
   if (dt > 0.05) dt = 0.05;
   c.chase = chasing;
@@ -1320,8 +1133,7 @@ function updateCopAI(c, dt, chasing) {
 
   if (dist < 35) {
     targetYaw = Math.atan2(ddx, ddz);
-    c.path = null;
-    c.smoothPath = null;
+    c.path = null; c.smoothPath = null;
   } else {
     var sgx = Math.floor(c.x / CELL), sgz = Math.floor(c.z / CELL);
     var tgx = Math.floor(tx / CELL), tgz = Math.floor(tz / CELL);
@@ -1388,7 +1200,6 @@ function updateCopAI(c, dt, chasing) {
   if (c.x < 4) c.x = 4; if (c.x > WORLD - 4) c.x = WORLD - 4;
   if (c.z < 4) c.z = 4; if (c.z > WORLD - 4) c.z = WORLD - 4;
 
-  // ⭐ 卡住检测
   if (!c.lastPos) { c.lastPos = { x: c.x, z: c.z }; c.stuckTimer = 0; }
   if (Math.abs(c.x - c.lastPos.x) < 0.5 && Math.abs(c.z - c.lastPos.z) < 0.5) {
     c.stuckTimer += dt;
@@ -1410,9 +1221,7 @@ function updateCopAI(c, dt, chasing) {
   }
 }
 
-// ============================================================
-//  物理
-// ============================================================
+// ───── 物理 ─────
 function updateWalking(dt) {
   var accel = (keys.KeyW || keys.ArrowUp) ? 1 : 0;
   var brake = (keys.KeyS || keys.ArrowDown) ? 1 : 0;
@@ -1440,6 +1249,21 @@ function updateWalking(dt) {
   if (dist < 4) { if (state !== 'near_viper') state = 'near_viper'; prompt.classList.add('show'); }
   else { if (state === 'near_viper') state = 'walking'; prompt.classList.remove('show'); }
   for (var i = 0; i < cops.length; i++) updateCopAI(cops[i], dt, false);
+}
+
+// ⭐ 抓捕进度条 UI 更新
+function updateCaptureBar(progress) {
+  var bar = document.getElementById('capture-bar');
+  var fill = document.getElementById('capture-fill');
+  var timer = document.getElementById('capture-timer');
+  if (progress > 0) {
+    bar.style.display = 'block';
+    fill.style.width = progress + '%';
+    var remain = Math.max(0, data.captureDuration - data.captureTimer);
+    timer.textContent = remain.toFixed(1);
+  } else {
+    bar.style.display = 'none';
+  }
 }
 
 function updateDriving(dt) {
@@ -1477,12 +1301,49 @@ function updateDriving(dt) {
   if (viper.x < 4) viper.x = 4; if (viper.x > WORLD - 4) viper.x = WORLD - 4;
   if (viper.z < 4) viper.z = 4; if (viper.z > WORLD - 4) viper.z = WORLD - 4;
   for (var i = 0; i < cops.length; i++) updateCopAI(cops[i], dt, true);
+
+  // ⭐ 抓捕进度条逻辑
+  var minDist = 999;
+  for (var i = 0; i < cops.length; i++) {
+    var cdx = viper.x - cops[i].x, cdz = viper.z - cops[i].z;
+    var cdist = Math.sqrt(cdx*cdx + cdz*cdz);
+    if (cdist < minDist) minDist = cdist;
+  }
+  var CAPTURE_DIST = 12;
+  if (minDist < CAPTURE_DIST) {
+    if (!data.captureActive) {
+      data.captureActive = true;
+      data.captureProgress = 0;
+      data.captureTimer = 0;
+      showMessage('⚠️ 警车抓捕中！快逃！');
+      SFX.play('siren');
+    }
+    data.captureTimer += dt;
+    data.captureProgress = (data.captureTimer / data.captureDuration) * 100;
+    updateCaptureBar(data.captureProgress);
+    if (data.captureTimer >= data.captureDuration) {
+      data.captureActive = false;
+      data.captureProgress = 0;
+      data.captureTimer = 0;
+      updateCaptureBar(0);
+      state = 'quiz_caught';
+      showFullCodeQuiz();
+      return;
+    }
+  } else {
+    if (data.captureActive) {
+      data.captureActive = false;
+      data.captureProgress = 0;
+      data.captureTimer = 0;
+      updateCaptureBar(0);
+      showMessage('✓ 成功逃脱警车！');
+      unlockAchievement('escape_cop');
+      data.score += 50;
+    }
+  }
+
   data.timeLeft -= dt;
   if (data.timeLeft <= 0) { levelUp(); return; }
-  for (var i = 0; i < cops.length; i++) {
-    var dx = viper.x - cops[i].x, dz = viper.z - cops[i].z;
-    if (dx*dx + dz*dz < 16) { state = 'quiz_caught'; showQuiz('caught'); return; }
-  }
   if (Math.random() < QUIZ_PROB && Math.abs(viper.speed) > 15) { state = 'quiz_random'; showQuiz('random'); }
 }
 
@@ -1500,10 +1361,9 @@ function updateCamera(dt) {
   }
 }
 
-// ============================================================
-//  答题
-// ============================================================
-var currentQ = null, quizType = null, currentQIndex = -1;
+// ───── 答题系统 ─────
+var currentQ = null, quizType = null, currentQIndex = -1, currentFullQ = null;
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 function showQuiz(type) {
   quizType = type;
@@ -1513,15 +1373,13 @@ function showQuiz(type) {
   } else if (type === 'wrong') {
     if (store.stats.wrongBook.length === 0) { showMessage('错题本是空的！'); state = 'driving'; return; }
     var wi = Math.floor(Math.random() * store.stats.wrongBook.length);
-    currentQIndex = store.stats.wrongBook[wi];
-    currentQ = questions[currentQIndex];
+    currentQIndex = store.stats.wrongBook[wi]; currentQ = questions[currentQIndex];
   } else {
     currentQIndex = Math.floor(Math.random() * questions.length);
     currentQ = questions[currentQIndex];
   }
   var title, sub;
   if (type === 'pregame') { title = '上车前答题'; sub = '答对才能上车'; }
-  else if (type === 'caught') { title = '被警车抓到了！'; sub = '答对可复活，答错扣命'; }
   else if (type === 'wrong') { title = '错题复习'; sub = ''; }
   else { title = 'C++ 编程题'; sub = '答对 +30 分，答错 -5 秒'; }
   var html = '<div class="t">' + title + '</div>';
@@ -1534,7 +1392,6 @@ function showQuiz(type) {
   document.getElementById('quiz').classList.add('show');
   if (type !== 'pregame' && type !== 'wrong') data.qAns++;
 }
-function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 function answerQuiz(idx) {
   var q = currentQ, ok = idx === q.a;
@@ -1546,9 +1403,8 @@ function answerQuiz(idx) {
     SFX.play('correct');
     if (quizType !== 'pregame' && quizType !== 'wrong') {
       data.qCorrect++; store.stats.totalCorrect++; store.stats.totalQuestions++;
-      if (store.stats.topics[q.topic]) store.stats.topics[q.topic].total++; else store.stats.topics[q.topic] = { correct:0, total:1 };
-      store.stats.topics[q.topic].correct = store.stats.topics[q.topic].correct || 0;
-      if (store.stats.topics[q.topic].total === 1) store.stats.topics[q.topic].correct = 1;
+      if (!store.stats.topics[q.topic]) store.stats.topics[q.topic] = { correct:0, total:0 };
+      store.stats.topics[q.topic].total++; store.stats.topics[q.topic].correct++;
       data.streak++; if (data.streak > data.maxStreak) data.maxStreak = data.streak;
       if (data.streak >= 5) unlockAchievement('streak_5');
       if (store.stats.totalCorrect >= 10) unlockAchievement('quiz_10');
@@ -1577,30 +1433,80 @@ function answerQuiz(idx) {
     }
   } else if (quizType === 'wrong') {
     setTimeout(function() { document.getElementById('quiz').classList.remove('show'); state = 'driving'; }, 1000);
-  } else if (quizType === 'caught') {
-    if (ok) { data.score += 50; setTimeout(function() { document.getElementById('quiz').classList.remove('show'); teleportCops(); state = 'driving'; showMessage('✓ 复活！+50 分'); }, 1000); }
-    else {
-      data.lives--;
-      setTimeout(function() {
-        document.getElementById('quiz').classList.remove('show');
-        if (data.lives <= 0) gameOver('被警车抓住');
-        else { teleportCops(); state = 'driving'; showMessage('✗ 剩余生命 ' + data.lives); }
-      }, 1200);
-    }
   } else {
     if (ok) { data.score += 30; setTimeout(function() { document.getElementById('quiz').classList.remove('show'); state = 'driving'; showMessage('✓ +30 分'); }, 1000); }
     else { data.timeLeft -= 5; setTimeout(function() { document.getElementById('quiz').classList.remove('show'); state = 'driving'; showMessage('✗ -5 秒'); }, 1000); }
   }
 }
 
-// ============================================================
-//  刷题模式
-// ============================================================
-var studyState = { active:false, currentIdx:0, list:[], correct:0, wrong:0 };
+// ⭐ 完整代码题
+function showFullCodeQuiz() {
+  currentFullQ = fullCodeQuestions[Math.floor(Math.random() * fullCodeQuestions.length)];
+  var html = '<div class="t">🚔 被警车抓住了！</div>';
+  html += '<div class="q" style="color:#ffdb58">写一段完整的 C++ 程序来救自己！</div>';
+  html += '<div class="code" style="border-left-color:#ffdb58">';
+  html += '<strong>题目：</strong>' + currentFullQ.title + '\n\n';
+  html += currentFullQ.desc + '\n\n';
+  html += '<strong>样例：</strong>\n' + currentFullQ.sample;
+  html += '</div>';
+  html += '<div style="color:#5ce1e6;font-size:12px;margin:8px 0">💡 提示：' + currentFullQ.hint + '</div>';
+  html += '<textarea id="code-input" placeholder="int main() {\n  // 在这里写你的代码\n  return 0;\n}"></textarea>';
+  html += '<button class="o" onclick="game.submitFullCode()" style="margin-top:10px;background:linear-gradient(90deg,#ff6b9d,#ffdb58);color:#1a0a2e;font-weight:bold;padding:12px;width:100%;text-align:center">✅ 提交代码</button>';
+  html += '<div class="fb" id="full-code-fb"></div>';
+  document.getElementById('qc').innerHTML = html;
+  document.getElementById('quiz').classList.add('show');
+}
+
+function submitFullCode() {
+  var code = document.getElementById('code-input').value;
+  var fb = document.getElementById('full-code-fb');
+  if (code.length < 20) {
+    fb.className = 'fb no';
+    fb.innerHTML = '✗ 代码太短，请写完整的 C++ 程序。';
+    return;
+  }
+  var hasMain = code.indexOf('main') >= 0;
+  var hasReturn = code.indexOf('return') >= 0;
+  var hasIO = (code.indexOf('cin') >= 0 || code.indexOf('cout') >= 0);
+  if (!hasMain || !hasReturn) {
+    fb.className = 'fb no';
+    fb.innerHTML = '✗ 代码不完整：需要 int main() { ... return 0; } 结构。';
+    return;
+  }
+  if (!hasIO) {
+    fb.className = 'fb no';
+    fb.innerHTML = '✗ 缺少输入输出：需要用 cin/cout。';
+    return;
+  }
+  // 关键字检查
+  var kwOk = true;
+  for (var i = 0; i < currentFullQ.keywords.length; i++) {
+    if (code.indexOf(currentFullQ.keywords[i]) < 0) { kwOk = false; break; }
+  }
+  if (!kwOk) {
+    fb.className = 'fb no';
+    fb.innerHTML = '✗ 代码缺少核心逻辑（如循环/取模）。<br><br><strong>参考答案：</strong><pre style="font-size:11px;color:#5ce1e6;background:#08000f;padding:8px;border-radius:4px;overflow-x:auto">' + esc(currentFullQ.solution) + '</pre>';
+    return;
+  }
+  fb.className = 'fb ok';
+  fb.innerHTML = '✓ 代码正确！成功逃脱警车！<br><br><strong>参考答案：</strong><pre style="font-size:11px;color:#5ce1e6;background:#08000f;padding:8px;border-radius:4px;overflow-x:auto">' + esc(currentFullQ.solution) + '</pre>';
+  SFX.play('correct');
+  data.score += 100;
+  data.qCorrect++;
+  unlockAchievement('code_hero');
+  setTimeout(function() {
+    document.getElementById('quiz').classList.remove('show');
+    teleportCops();
+    state = 'driving';
+    showMessage('✓ 成功逃脱！+100 分');
+  }, 2500);
+}
+
+// ───── 刷题模式 ─────
+var studyState = { currentIdx:0, list:[], correct:0, wrong:0 };
 function enterStudy() {
   document.getElementById('menu').style.display = 'none';
   document.getElementById('study').classList.add('show');
-  studyState.active = true;
   studyState.list = [];
   for (var i = 0; i < questions.length; i++) studyState.list.push(i);
   studyState.currentIdx = 0; studyState.correct = 0; studyState.wrong = 0;
@@ -1611,11 +1517,9 @@ function renderStudyQuestion() {
   if (idx === undefined) { showStudyResult(); return; }
   var q = questions[idx];
   var html = '<div class="topbar"><h2>📖 刷题</h2><div style="color:#5ce1e6;font-size:13px">' + (studyState.currentIdx + 1) + ' / ' + studyState.list.length + '</div></div>';
-  html += '<div class="q-card">';
-  html += '<div class="code">' + esc(q.code) + '</div><div class="q">' + q.q + '</div>';
+  html += '<div class="q-card"><div class="code">' + esc(q.code) + '</div><div class="q">' + q.q + '</div>';
   for (var i = 0; i < 4; i++) html += '<button class="o" onclick="game.studyAnswer(' + i + ')">' + String.fromCharCode(65+i) + '. ' + esc(q.o[i]) + '</button>';
-  html += '<div class="fb" id="study-fb"></div>';
-  html += '<div class="actions" id="study-actions" style="display:none">';
+  html += '<div class="fb" id="study-fb"></div><div class="actions" id="study-actions" style="display:none">';
   html += '<button class="btn" onclick="game.studyNext()">下一题 →</button>';
   html += '<button class="btn ghost" onclick="game.exitStudy()">退出</button></div></div>';
   document.getElementById('study').innerHTML = html;
@@ -1629,12 +1533,13 @@ function studyAnswer(idx) {
   if (ok) { fb.className = 'fb ok'; fb.innerHTML = '✓ 正确！<br><br><strong>解析：</strong>' + esc(q.e); studyState.correct++; SFX.play('correct'); }
   else { fb.className = 'fb no'; fb.innerHTML = '✗ 错误！<br><br><strong>正确答案：</strong>' + String.fromCharCode(65+q.a) + '. ' + esc(q.o[q.a]) + '<br><br><strong>解析：</strong>' + esc(q.e); studyState.wrong++; SFX.play('wrong'); }
   store.stats.totalQuestions++; if (ok) store.stats.totalCorrect++;
-  if (ok) { if (!store.stats.topics[q.topic]) store.stats.topics[q.topic] = { correct:0, total:0 }; store.stats.topics[q.topic].total++; store.stats.topics[q.topic].correct++; }
+  if (!store.stats.topics[q.topic]) store.stats.topics[q.topic] = { correct:0, total:0 };
+  store.stats.topics[q.topic].total++; if (ok) store.stats.topics[q.topic].correct++;
   saveStore();
   document.getElementById('study-actions').style.display = 'flex';
 }
 function studyNext() { studyState.currentIdx++; renderStudyQuestion(); }
-function exitStudy() { studyState.active = false; document.getElementById('study').classList.remove('show'); document.getElementById('menu').style.display = 'flex'; }
+function exitStudy() { document.getElementById('study').classList.remove('show'); document.getElementById('menu').style.display = 'flex'; }
 function showStudyResult() {
   var total = studyState.correct + studyState.wrong;
   var rate = total > 0 ? (studyState.correct / total * 100).toFixed(0) : 0;
@@ -1642,9 +1547,7 @@ function showStudyResult() {
   document.getElementById('study').innerHTML = html;
 }
 
-// ============================================================
-//  面板
-// ============================================================
+// ───── 面板 ─────
 function openPanel(type) {
   var content = document.getElementById('panel-content');
   if (type === 'stats') {
@@ -1671,8 +1574,7 @@ function openPanel(type) {
     var html = '<h2>📕 错题本（' + wb.length + '）</h2>';
     if (wb.length === 0) html += '<p style="color:#888">没有错题</p>';
     for (var i = 0; i < wb.length; i++) {
-      var q = questions[wb[i]];
-      if (!q) continue;
+      var q = questions[wb[i]]; if (!q) continue;
       html += '<div style="background:#2a1a4e;padding:10px;border-radius:8px;margin:6px 0">';
       html += '<div style="color:#5ce1e6;font-size:10px">' + q.topic + '</div>';
       html += '<div style="font-family:Consolas,monospace;font-size:12px;color:#5ce1e6;white-space:pre;background:#08000f;padding:6px;border-radius:4px;margin:4px 0">' + esc(q.code) + '</div>';
@@ -1695,13 +1597,10 @@ function openPanel(type) {
 }
 function closePanel() { document.getElementById('panel').classList.remove('show'); }
 
-// ============================================================
-//  游戏控制
-// ============================================================
+// ───── 游戏控制 ─────
 function startGame() {
   document.getElementById('menu').style.display = 'none';
-  store.stats.totalGames++;
-  saveStore();
+  store.stats.totalGames++; saveStore();
   person.x = 500; person.z = 500; person.yaw = 0; person.speed = 0; person.walkPhase = 0; person.moving = false;
   viper.x = 500; viper.z = 515; viper.yaw = 0; viper.speed = 0; viper.nitro = 100; viper.nitroOn = false; viper.hitNitro100 = false; viper.wheelRoll = 0; viper.braking = false;
   cam.x = 500; cam.y = 2.5; cam.z = 495; cam.tx = 500; cam.ty = 1.4; cam.tz = 500;
@@ -1714,6 +1613,7 @@ function onKeyT() { if (state === 'driving') { state = 'quiz_random'; showQuiz('
 function enterVehicle() {
   viper.speed = 0; viper.nitro = 100; viper.wheelRoll = 0;
   data.timeLeft = data.timeMax;
+  data.captureActive = false; data.captureProgress = 0; data.captureTimer = 0;
   state = 'driving';
   teleportCops();
   document.getElementById('spd').style.display = 'block';
@@ -1739,13 +1639,8 @@ function teleportCops() {
         if (dist < bestD) { bestD = dist; bestGx = gx; bestGz = gz; }
       }
     }
-    if (bestGx >= 0) {
-      c.x = bestGx * CELL + CELL/2;
-      c.z = bestGz * CELL + CELL/2;
-    } else {
-      c.x = CELL * 6 + CELL/2;
-      c.z = CELL * 6 + CELL/2;
-    }
+    if (bestGx >= 0) { c.x = bestGx * CELL + CELL/2; c.z = bestGz * CELL + CELL/2; }
+    else { c.x = CELL * 6 + CELL/2; c.z = CELL * 6 + CELL/2; }
     c.yaw = Math.atan2(viper.x - c.x, viper.z - c.z);
     c.speed = 0; c.path = null; c.smoothPath = null;
     c.pathIndex = 0; c.smoothPathIndex = 0;
@@ -1779,6 +1674,7 @@ function restart() {
   data.level = 1; data.score = 0; data.lives = 3;
   data.timeLeft = 30; data.timeMax = 30; data.qAns = 0; data.qCorrect = 0;
   data.streak = 0; data.maxStreak = 0;
+  data.captureActive = false; data.captureProgress = 0; data.captureTimer = 0;
   viper.x = 500; viper.z = 515; viper.yaw = 0; viper.speed = 0; viper.wheelRoll = 0;
   person.x = 500; person.z = 500; person.yaw = 0; person.speed = 0;
   generateCity();
@@ -1809,7 +1705,6 @@ function renderMinimap() {
     var b = buildings[i];
     mctx.fillRect((b.x - b.size/2)*sc, (b.z - b.size/2)*sc, b.size*sc, b.size*sc);
   }
-  // 墙（灰色）
   mctx.fillStyle = 'rgba(100,100,110,0.8)';
   for (var i = 0; i < walls.length; i++) {
     var w = walls[i];
@@ -1828,9 +1723,7 @@ function renderMinimap() {
   }
 }
 
-// ============================================================
-//  主循环
-// ============================================================
+// ───── 主循环 ─────
 var lastTime = 0;
 function loop(now) {
   requestAnimationFrame(loop);
@@ -1873,7 +1766,8 @@ window.game = {
   start: startGame, restart: restart, answer: answerQuiz,
   openPanel: openPanel, closePanel: closePanel,
   enterStudy: enterStudy, studyAnswer: studyAnswer,
-  studyNext: studyNext, exitStudy: exitStudy
+  studyNext: studyNext, exitStudy: exitStudy,
+  submitFullCode: submitFullCode
 };
 
 requestAnimationFrame(loop);
